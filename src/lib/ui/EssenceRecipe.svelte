@@ -1,10 +1,12 @@
 <script lang="ts">
 	import DownloadButton from './DownloadButton.svelte';
+	import { BASE_SERVINGS, scaleDrops } from '#lib/features/dosing.js';
 	import { flavorFamilies } from '#lib/features/flavor-wheel.js';
 	import type { Essence } from '#lib/content/types.js';
 
 	let { essence }: { essence: Essence } = $props();
 
+	let servings = $state(BASE_SERVINGS);
 	const view = $derived(essence.recipe);
 	const accent = $derived(
 		flavorFamilies.find((family) => family.name === essence.family)?.color ?? '#b08d57'
@@ -27,6 +29,24 @@
 		</p>
 		<h2 id="recipe-title">Genießen mit {essence.short}</h2>
 	</header>
+
+	<div class="recipe__servings">
+		<label for="recipe-servings">Für wie viele Personen?</label>
+		<input
+			id="recipe-servings"
+			type="range"
+			min="1"
+			max="12"
+			step="1"
+			bind:value={servings}
+			aria-valuetext={`${servings} ${servings === 1 ? 'Person' : 'Personen'}`}
+		/>
+		<output for="recipe-servings">
+			<strong>{servings}</strong>
+			{servings === 1 ? 'Person' : 'Personen'}
+		</output>
+		<small>Die Tropfenmengen passen sich an.</small>
+	</div>
 
 	<div class="recipe__feature" class:recipe__feature--no-photo={!media.photo}>
 		{#if media.photo}
@@ -62,7 +82,11 @@
 					<ul>
 						{#each view.cocktail.ingredients as ingredient, index (index)}
 							<li class:is-essence={ingredient.amount.includes('Tropfen')}>
-								<span class="recipe__amount">{ingredient.amount}</span>
+								<span class="recipe__amount">
+									{ingredient.amount.includes('Tropfen')
+										? scaleDrops(ingredient.amount, servings)
+										: ingredient.amount}
+								</span>
 								<span>{ingredient.name}</span>
 							</li>
 						{/each}
@@ -81,7 +105,7 @@
 										<svg viewBox="0 0 12 16" aria-hidden="true"
 											><path d="M6 1C6 1 1 7 1 10.5a5 5 0 0 0 10 0C11 7 6 1 6 1Z" /></svg
 										>
-										{use.drops}
+										{scaleDrops(use.drops, servings)}
 									</span>
 								{/if}
 							</div>

@@ -34,6 +34,54 @@
 	letter-spacing: 0.16em;
 }
 
+/* Servings slider: the drops on the cards follow the chosen number of guests. */
+.recipe__servings {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: center;
+	gap: 0.5rem 1rem;
+	margin: -1rem 0 2.25rem;
+	padding: 0.8rem 1.1rem;
+	background: var(--recipe-paper);
+	border: 1px solid color-mix(in srgb, var(--mystic-gold) 45%, transparent);
+}
+
+.recipe__servings label {
+	color: var(--muted);
+	font-size: 0.7rem;
+	letter-spacing: 0.16em;
+	text-transform: uppercase;
+}
+
+.recipe__servings input[type='range'] {
+	flex: 0 1 12rem;
+	height: 1.5rem;
+	margin: 0;
+	accent-color: var(--accent);
+	cursor: pointer;
+}
+
+.recipe__servings output {
+	min-width: 6rem;
+	color: var(--mystic-gold);
+	font-size: 0.85rem;
+	white-space: nowrap;
+}
+
+.recipe__servings output strong {
+	font-family: 'Ductus W03 Medium', Georgia, serif;
+	font-size: 1.2rem;
+	font-weight: normal;
+}
+
+.recipe__servings small {
+	flex-basis: 100%;
+	color: var(--muted);
+	font-size: 0.7rem;
+	text-align: center;
+}
+
 .recipe h2 {
 	margin: 0;
 }
