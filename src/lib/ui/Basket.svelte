@@ -2,11 +2,12 @@
 	import { flip } from 'svelte/animate';
 	import { fade, fly } from 'svelte/transition';
 	import { basket, basketUi } from '#lib/features/basket.svelte.js';
-	import { buildOrderMailto, formatEuro } from '#lib/features/basket.js';
+	import { buildOrderMailto, formatEuro, shippingProgress } from '#lib/features/basket.js';
 	import { shopMockMode } from '#lib/features/shop/config.js';
 	import { trackEvent } from '#lib/features/telemetry.js';
 
 	const mailto = $derived(buildOrderMailto(basket.items));
+	const shipping = $derived(shippingProgress(basket.total));
 	const reduceMotion =
 		typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 	const motion = (duration: number) => (reduceMotion ? 0 : duration);
@@ -69,12 +70,40 @@
 			<div class="basket__empty" in:fade={{ duration: motion(180) }}>
 				<span class="basket__empty-ornament" aria-hidden="true">◇</span>
 				<p>Noch nichts ausgewählt.<br />Stellen Sie sich ein Destillat zusammen.</p>
+				<p class="basket__shipping-hint">
+					<svg viewBox="0 0 24 24" aria-hidden="true"
+						><path
+							d="M3 7h11v9H3zM14 10h4l3 3v3h-7zM7 19a2 2 0 1 0 0-4 2 2 0 0 0 0 4zm10 0a2 2 0 1 0 0-4 2 2 0 0 0 0 4z"
+						/></svg
+					>
+					Ab {formatEuro(shipping.threshold)} liefern wir versandkostenfrei.
+				</p>
 				<div class="basket__empty-links">
 					<a class="btn" href="/ginn-ginnie/" onclick={close}>Ginn &amp; Ginnie</a>
 					<a class="btn" href="/essenzen/" onclick={close}>Essenzen</a>
 				</div>
 			</div>
 		{:else}
+			<div class="basket__shipping" class:is-reached={shipping.reached}>
+				<p>
+					{#if shipping.reached}
+						<span aria-hidden="true">✧</span> Gratisversand erreicht – wir übernehmen den Versand.
+					{:else}
+						Noch <strong>{formatEuro(shipping.remaining)}</strong> bis zum Gratisversand.
+					{/if}
+				</p>
+				<div
+					class="basket__shipping-track"
+					role="progressbar"
+					aria-label="Fortschritt bis zum Gratisversand"
+					aria-valuenow={Math.round(shipping.percent)}
+					aria-valuemin="0"
+					aria-valuemax="100"
+				>
+					<span style={`width: ${shipping.percent}%`}></span>
+				</div>
+			</div>
+
 			<ul class="basket__items" in:fade={{ duration: motion(180) }}>
 				{#each basket.items as item, index (item.productId + item.variantId)}
 					<li
