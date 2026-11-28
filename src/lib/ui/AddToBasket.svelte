@@ -1,4 +1,5 @@
 <script lang="ts">
+	import * as m from '#lib/paraglide/messages.js';
 	import { basket, openBasket } from '#lib/features/basket.svelte.js';
 	import { formatEuro, type Product } from '#lib/features/basket.js';
 	import { trackEvent } from '#lib/features/telemetry.js';
@@ -27,7 +28,7 @@
 	<div class="add-to-basket__controls">
 		{#if product.variants.length > 1}
 			<label>
-				<span>Größe</span>
+				<span>{m.shop_size()}</span>
 				<select bind:value={selected}>
 					{#each product.variants as option (option.id)}
 						<option value={option.id}>{option.label}</option>
@@ -36,7 +37,7 @@
 			</label>
 		{/if}
 		<label>
-			<span>Anzahl</span>
+			<span>{m.shop_quantity()}</span>
 			<input type="number" min="1" max="99" bind:value={quantity} />
 		</label>
 	</div>
@@ -49,14 +50,14 @@
 		disabled={!variant || quantity < 1}
 	>
 		{#if added}
-			<span class="add-to-basket__tick" aria-hidden="true">✓</span> Hinzugefügt
+			<span class="add-to-basket__tick" aria-hidden="true">✓</span> {m.shop_added()}
 		{:else}
-			In den Warenkorb · {variant ? formatEuro(variant.price * Math.max(1, quantity || 1)) : ''}
+			{m.shop_add()} · {variant ? formatEuro(variant.price * Math.max(1, quantity || 1)) : ''}
 		{/if}
 	</button>
 	{#if basket.count > 0}
 		<button type="button" class="add-to-basket__view" onclick={() => openBasket()}>
-			Warenkorb ansehen ({basket.count})
+			{m.basket_view()} ({basket.count})
 		</button>
 	{/if}
 </section>

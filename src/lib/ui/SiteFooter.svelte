@@ -1,25 +1,26 @@
 <script lang="ts">
 	import { onMount } from 'svelte';
+	import * as m from '#lib/paraglide/messages.js';
 	import { trackEvent } from '#lib/features/telemetry.js';
 	import { applyTheme, nextTheme, storedTheme, type Theme } from '#lib/features/theme.js';
 
 	const year = new Date().getFullYear();
 
-	const productLinks = [
-		{ href: '/organic-distillery', label: 'Organic Distillery' },
-		{ href: '/ginn-ginnie', label: 'Ginn & Ginnie' },
-		{ href: '/essenzen', label: 'Essenzen' },
-		{ href: '/brand-geist', label: 'Brand & Geist' }
+	const productLinks: { href: string; label: () => string }[] = [
+		{ href: '/organic-distillery', label: m.nav_distillery },
+		{ href: '/ginn-ginnie', label: m.nav_gins },
+		{ href: '/essenzen', label: m.nav_essences },
+		{ href: '/brand-geist', label: m.nav_brand }
 	];
-	const serviceLinks = [
-		{ href: '/bezug', label: 'Bezug & Preisliste' },
-		{ href: '/kontakt', label: 'Kontakt' },
-		{ href: '/ueber-uns', label: 'Über uns' }
+	const serviceLinks: { href: string; label: () => string }[] = [
+		{ href: '/bezug', label: m.footer_shop },
+		{ href: '/kontakt', label: m.nav_contact },
+		{ href: '/ueber-uns', label: m.nav_about }
 	];
-	const legalLinks = [
-		{ href: '/agb', label: 'AGB' },
-		{ href: '/impressum', label: 'Impressum' },
-		{ href: '/datenschutz', label: 'Datenschutz' }
+	const legalLinks: { href: string; label: () => string }[] = [
+		{ href: '/agb', label: () => 'AGB' },
+		{ href: '/impressum', label: () => 'Impressum' },
+		{ href: '/datenschutz', label: () => 'Datenschutz' }
 	];
 
 	let theme = $state<Theme>('light');
@@ -48,42 +49,42 @@
 		<div class="footer__brand">
 			<span class="footer__mark" aria-hidden="true">◇</span>
 			<a class="footer__wordmark" href="/">Organic Distillery</a>
-			<p>Handwerk &amp; Sensorik am Bodensee.<br />Biologische Destillate und Essenzen.</p>
+			<p>{m.footer_tagline_1()}<br />{m.footer_tagline_2()}</p>
 			<p class="footer__address">Dornierstr. 139<br />88048 Friedrichshafen<br />Deutschland</p>
 			<a class="footer__mail" href="mailto:contact@organic-distillery.com">
 				contact@organic-distillery.com
 			</a>
 		</div>
 
-		<nav class="footer__column" aria-label="Produkte">
-			<h2>Produkte</h2>
+		<nav class="footer__column" aria-label={m.footer_products()}>
+			<h2>{m.footer_products()}</h2>
 			<ul>
 				{#each productLinks as link (link.href)}
-					<li><a href={link.href}>{link.label}</a></li>
+					<li><a href={link.href}>{link.label()}</a></li>
 				{/each}
 			</ul>
 		</nav>
 
-		<nav class="footer__column" aria-label="Service">
-			<h2>Service</h2>
+		<nav class="footer__column" aria-label={m.footer_service()}>
+			<h2>{m.footer_service()}</h2>
 			<ul>
 				{#each serviceLinks as link (link.href)}
-					<li><a href={link.href}>{link.label}</a></li>
+					<li><a href={link.href}>{link.label()}</a></li>
 				{/each}
 			</ul>
 		</nav>
 
-		<nav class="footer__column" aria-label="Rechtliches">
-			<h2>Rechtliches</h2>
+		<nav class="footer__column" aria-label={m.footer_legal()}>
+			<h2>{m.footer_legal()}</h2>
 			<ul>
 				{#each legalLinks as link (link.href)}
-					<li><a href={link.href}>{link.label}</a></li>
+					<li><a href={link.href}>{link.label()}</a></li>
 				{/each}
 			</ul>
 		</nav>
 
 		<div class="footer__column footer__follow">
-			<h2>Folgen</h2>
+			<h2>{m.footer_follow()}</h2>
 			<ul>
 				<li>
 					<a
@@ -100,7 +101,7 @@
 					>
 				</li>
 			</ul>
-			<p class="footer__visit">Kein Hofladen – Besuche nur nach Voranmeldung.</p>
+			<p class="footer__visit">{m.footer_visit()}</p>
 		</div>
 	</div>
 
@@ -128,14 +129,12 @@
 			type="button"
 			class="footer__theme"
 			onclick={toggleTheme}
-			aria-label={theme === 'dark'
-				? 'Zum hellen Farbschema wechseln'
-				: 'Zum dunklen Farbschema wechseln'}
+			aria-label={theme === 'dark' ? m.footer_theme_light() : m.footer_theme_dark()}
 		>
 			{#key theme}
 				<span class="footer__theme-icon" aria-hidden="true">{theme === 'dark' ? '☀' : '☾'}</span>
 			{/key}
-			{theme === 'dark' ? 'Hell' : 'Dunkel'}
+			{theme === 'dark' ? m.footer_light() : m.footer_dark()}
 		</button>
 	</div>
 </footer>
