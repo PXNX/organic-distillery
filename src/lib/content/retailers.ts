@@ -24,10 +24,10 @@ export const retailerSections: {
 						zip: '20095 Hamburg'
 					},
 					{
-						city: 'Düsseldorf',
+						city: 'Düsseldorf',
 						name: 'Manufactum Warenhaus in der Steinstraße',
 						street: 'Steinstrasse 4',
-						zip: '40212 Düsseldorf'
+						zip: '40212 Düsseldorf'
 					},
 					{
 						city: 'Waltrop',
@@ -38,7 +38,7 @@ export const retailerSections: {
 					{
 						city: 'Köln',
 						name: 'Manufactum Warenhaus im Disch-Haus Köln',
-						street: 'Brückenstrasse 23',
+						street: 'Brückenstrasse 23',
 						zip: '50667 Köln'
 					},
 					{
@@ -75,7 +75,7 @@ export const retailerSections: {
 						city: 'Friedrichshafen',
 						name: 'Gessler 1862',
 						street: 'Friedrichstrasse 53',
-						zip: '88045 Fr’hafen'
+						zip: '88045 Friedrichshafen'
 					},
 					{
 						city: 'Lindau',
@@ -86,7 +86,7 @@ export const retailerSections: {
 					{
 						city: 'Meersburg',
 						name: 'Georg Hack - Haus der guten Weine',
-						street: 'Schützengasse 1',
+						street: 'Schützenstraße 1',
 						zip: '88709 Meersburg'
 					},
 					{
@@ -121,14 +121,14 @@ export const retailerSections: {
 					{
 						city: 'Wien',
 						name: 'Alt Wien',
-						street: 'Schleifmühlengasse 23',
+						street: 'Schleifmühlgasse 23',
 						zip: '1040 Wien'
 					},
 					{
 						city: 'Wien',
 						name: 'Haug Delikatessen',
-						street: 'Sonnbergmarkt 11',
-						zip: '1090 Wien'
+						street: 'Sonnbergplatz 11',
+						zip: '1190 Wien'
 					},
 					{
 						city: 'Salzburg',
@@ -181,7 +181,7 @@ export const retailerSections: {
 						city: 'Zürich',
 						name: 'Berg und Tal Marktladen im Viadukt',
 						street: 'Limmatstrasse 231',
-						zip: '8004 Zürich'
+						zip: '8005 Zürich'
 					},
 					{
 						city: 'Zürich',
@@ -233,7 +233,7 @@ export const retailerSections: {
 						city: 'Friedrichshafen',
 						name: 'Hotel Maier',
 						street: 'Poststrasse 1-3',
-						zip: '88048 Fr’hafen'
+						zip: '88048 Friedrichshafen'
 					},
 					{
 						city: 'Nonnenhorn',
@@ -271,15 +271,15 @@ export const retailerSections: {
 						zip: '3370 Ybbs'
 					},
 					{
-						city: 'Langenlebahrn',
+						city: 'Langenlebarn',
 						name: 'Gastwirtschaft zum Floh',
 						street: 'Tullnerstrasse 1',
-						zip: '3425 Langenlebahrn'
+						zip: '3425 Langenlebarn'
 					},
 					{
 						city: 'Stuben am Arlberg',
 						name: 'Restaurant Fuxbau',
-						street: 'Dorfstrasse 22',
+						street: 'Stuben 22',
 						zip: '6762 Stuben'
 					},
 					{
@@ -331,21 +331,15 @@ export const retailerSections: {
 					},
 					{
 						city: 'Zürich',
-						name: 'Maison Manesse',
-						street: 'Hopfenstrasse 2',
-						zip: '8048 Zürich'
-					},
-					{
-						city: 'Zürich',
 						name: 'Restaurant Maison Manesse',
 						street: 'Hopfenstrasse 2',
-						zip: '8048 Zürich'
+						zip: '8045 Zürich'
 					},
 					{
-						city: 'Zürich',
+						city: 'Opfikon',
 						name: 'Restaurant Malabar',
 						street: 'Wallisellerstrasse 11',
-						zip: '8050 Zürich'
+						zip: '8152 Opfikon'
 					},
 					{
 						city: 'Heiden',
