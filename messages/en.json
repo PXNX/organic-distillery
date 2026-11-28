@@ -79,5 +79,8 @@
 	"retailer_results": "{count} shops found",
 	"retailer_empty": "No shops found. Try another city or postcode.",
 	"retailer_clear": "Reset search",
-	"retailer_all": "All stockists"
+	"retailer_all": "All stockists",
+	"aroma_hint": "Hover to reveal the aroma",
+	"aroma_reveal": "Reveal aroma",
+	"aroma_hide": "Hide aroma again"
 }

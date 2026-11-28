@@ -1,6 +1,7 @@
 <script lang="ts">
 	import { onMount, type Snippet } from 'svelte';
 	import AddToBasket from './AddToBasket.svelte';
+	import ScratchReveal from './ScratchReveal.svelte';
 	import * as m from '#lib/paraglide/messages.js';
 	import { getLocale } from '#lib/paraglide/runtime.js';
 	import { englishFamilyName, productTranslations } from '#lib/content/en.js';
@@ -163,7 +164,7 @@
 			{#if page.aroma}
 				<div class="detail-card">
 					<h2>{m.product_aroma()}</h2>
-					<p>{translation?.aroma ?? page.aroma}</p>
+					<ScratchReveal text={translation?.aroma ?? page.aroma ?? ''} label={path} />
 				</div>
 			{/if}
 
