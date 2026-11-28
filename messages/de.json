@@ -79,5 +79,8 @@
 	"retailer_results": "{count} Geschäfte gefunden",
 	"retailer_empty": "Keine Geschäfte gefunden. Versuchen Sie eine andere Stadt oder PLZ.",
 	"retailer_clear": "Suche zurücksetzen",
-	"retailer_all": "Alle Bezugsquellen"
+	"retailer_all": "Alle Bezugsquellen",
+	"aroma_hint": "Darüber streichen zum Enthüllen",
+	"aroma_reveal": "Aroma enthüllen",
+	"aroma_hide": "Aroma wieder verbergen"
 }
