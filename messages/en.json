@@ -82,5 +82,12 @@
 	"retailer_all": "All stockists",
 	"aroma_hint": "Hover to reveal the aroma",
 	"aroma_reveal": "Reveal aroma",
-	"aroma_hide": "Hide aroma again"
+	"aroma_hide": "Hide aroma again",
+	"season_eyebrow": "Essence of the season",
+	"season_winter": "Winter",
+	"season_spring": "Spring",
+	"season_summer": "Summer",
+	"season_autumn": "Autumn",
+	"season_discover": "Discover the essence",
+	"season_add": "Add to basket"
 }

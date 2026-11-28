@@ -82,5 +82,12 @@
 	"retailer_all": "Alle Bezugsquellen",
 	"aroma_hint": "Darüber streichen zum Enthüllen",
 	"aroma_reveal": "Aroma enthüllen",
-	"aroma_hide": "Aroma wieder verbergen"
+	"aroma_hide": "Aroma wieder verbergen",
+	"season_eyebrow": "Essenz der Saison",
+	"season_winter": "Winter",
+	"season_spring": "Frühling",
+	"season_summer": "Sommer",
+	"season_autumn": "Herbst",
+	"season_discover": "Essenz entdecken",
+	"season_add": "In den Warenkorb"
 }
