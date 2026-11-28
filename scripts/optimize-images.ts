@@ -40,7 +40,6 @@ const DRAWING_CUTOUTS = [
 	'media/2017/11/Aloysia_Citriodora_Zitronenverbena.jpg'
 ];
 
-
 /** Recipe PDFs embed the essence bottles larger than the mirrored product shots. */
 const ESSENCE_PDF: Record<string, string> = {
 	minze: 'Grün_Arg-Minze',
