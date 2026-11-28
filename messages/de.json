@@ -70,5 +70,14 @@
 	"recipe_people": "Personen",
 	"recipe_inspiration": "Inspiration",
 	"recipe_drink": "Drink",
-	"recipe_download": "PDF · Alle Rezepte zum Ausdrucken"
+	"recipe_download": "PDF · Alle Rezepte zum Ausdrucken",
+	"retailer_search_label": "Händlersuche",
+	"retailer_search_placeholder": "Stadt, PLZ oder Geschäft suchen",
+	"retailer_near_me": "In meiner Nähe",
+	"retailer_locating": "Standort wird ermittelt …",
+	"retailer_geo_error": "Standort nicht verfügbar – bitte suchen Sie nach Stadt oder PLZ.",
+	"retailer_results": "{count} Geschäfte gefunden",
+	"retailer_empty": "Keine Geschäfte gefunden. Versuchen Sie eine andere Stadt oder PLZ.",
+	"retailer_clear": "Suche zurücksetzen",
+	"retailer_all": "Alle Bezugsquellen"
 }

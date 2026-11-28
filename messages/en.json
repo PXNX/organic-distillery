@@ -70,5 +70,14 @@
 	"recipe_people": "people",
 	"recipe_inspiration": "Inspiration",
 	"recipe_drink": "Drink",
-	"recipe_download": "PDF · All recipes for printing"
+	"recipe_download": "PDF · All recipes for printing",
+	"retailer_search_label": "Find a stockist",
+	"retailer_search_placeholder": "Search by city, postcode or shop",
+	"retailer_near_me": "Near me",
+	"retailer_locating": "Finding your location …",
+	"retailer_geo_error": "Location unavailable – please search by city or postcode.",
+	"retailer_results": "{count} shops found",
+	"retailer_empty": "No shops found. Try another city or postcode.",
+	"retailer_clear": "Reset search",
+	"retailer_all": "All stockists"
 }
