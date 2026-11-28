@@ -1,3 +1,4 @@
+import { retailerCoordinates } from '#lib/content/retailer-coordinates.js';
 import { retailerSections } from '#lib/content/retailers.js';
 import type { Retailer } from '#lib/content/types.js';
 
@@ -38,41 +39,9 @@ export function findRetailers(query: string): RetailerHit[] {
 	});
 }
 
-/** Approximate city centres, enough to suggest the closest stockists. */
-const cityCoordinates: Record<string, [number, number]> = {
-	berlin: [52.52, 13.405],
-	bern: [46.948, 7.447],
-	bregenz: [47.503, 9.748],
-	davos: [46.803, 9.834],
-	dusseldorf: [51.227, 6.774],
-	eschenbach: [47.174, 8.586],
-	frankfurt: [50.11, 8.682],
-	friedrichshafen: [47.654, 9.474],
-	graz: [47.07, 15.439],
-	hamburg: [53.551, 9.994],
-	heiden: [47.449, 9.536],
-	koln: [50.938, 6.96],
-	langenlebahrn: [48.19, 11.59],
-	lindau: [47.54, 9.69],
-	lochau: [47.53, 9.74],
-	meersburg: [47.694, 9.272],
-	munchen: [48.137, 11.575],
-	nonnenhorn: [47.573, 9.623],
-	passau: [48.573, 13.458],
-	ravensburg: [47.78, 9.612],
-	salzburg: [47.809, 13.055],
-	'st gallen': [47.424, 9.377],
-	'stuben am arlberg': [47.13, 10.25],
-	stuttgart: [48.775, 9.183],
-	villingen: [48.063, 8.46],
-	waltrop: [51.52, 7.27],
-	wien: [48.208, 16.373],
-	ybbs: [48.206, 15.077],
-	zurich: [47.376, 8.541],
-	basel: [47.559, 7.589]
-};
-
-const coordinatesFor = (city: string) => cityCoordinates[normalizeSearch(city)];
+/** Key shared with the generated coordinate table and the list keys. */
+export const retailerKey = (retailer: Retailer) => `${retailer.name}|${retailer.street}`;
+export const retailerPosition = (retailer: Retailer) => retailerCoordinates[retailerKey(retailer)];
 
 const EARTH_RADIUS_KM = 6371;
 
@@ -86,19 +55,19 @@ function distanceKm(lat1: number, lon1: number, lat2: number, lon2: number): num
 	return 2 * EARTH_RADIUS_KM * Math.asin(Math.sqrt(a));
 }
 
-/** Stockists in cities within `radiusKm` of the given position, nearest first. */
-export function retailersNear(latitude: number, longitude: number, radiusKm = 100): RetailerHit[] {
+/** Stockists within `radiusKm` of the given position, nearest first. */
+export function retailersNear(latitude: number, longitude: number, radiusKm = 60): RetailerHit[] {
 	return allRetailerHits
 		.filter((hit) => {
-			const coordinates = coordinatesFor(hit.retailer.city);
+			const position = retailerPosition(hit.retailer);
 			return (
-				coordinates !== undefined &&
-				distanceKm(latitude, longitude, coordinates[0], coordinates[1]) <= radiusKm
+				position !== undefined &&
+				distanceKm(latitude, longitude, position[0], position[1]) <= radiusKm
 			);
 		})
 		.sort((a, b) => {
-			const first = coordinatesFor(a.retailer.city)!;
-			const second = coordinatesFor(b.retailer.city)!;
+			const first = retailerPosition(a.retailer)!;
+			const second = retailerPosition(b.retailer)!;
 			return (
 				distanceKm(latitude, longitude, first[0], first[1]) -
 				distanceKm(latitude, longitude, second[0], second[1])

@@ -3,6 +3,7 @@ import {
 	allRetailerHits,
 	findRetailers,
 	retailerCities,
+	retailerPosition,
 	retailersNear
 } from '../src/lib/features/retailer-search.js';
 
@@ -15,8 +16,8 @@ describe('retailer search', () => {
 	});
 
 	it('finds shops by city, name and postcode', () => {
-		expect(findRetailers('Malabar')[0]?.retailer.zip).toBe('8050 Zürich');
-		expect(findRetailers('8050').length).toBeGreaterThan(0);
+		expect(findRetailers('Malabar')[0]?.retailer.zip).toBe('8152 Opfikon');
+		expect(findRetailers('8152').length).toBeGreaterThan(0);
 		expect(findRetailers('').length).toBe(0);
 	});
 
@@ -37,6 +38,22 @@ describe('nearby retailers', () => {
 
 	it('has an empty result far out at sea', () => {
 		expect(retailersNear(0, -140, 50)).toEqual([]);
+	});
+
+	it('uses exact coordinates for every retailer', () => {
+		expect(allRetailerHits).toHaveLength(51);
+		for (const hit of allRetailerHits) {
+			const position = retailerPosition(hit.retailer);
+			expect(position, hit.retailer.name).toBeDefined();
+			expect(position?.[0]).toBeGreaterThan(45);
+			expect(position?.[1]).toBeGreaterThan(5);
+		}
+	});
+
+	it('ranks the actual closest shop first, not just the city centre', () => {
+		const position = retailerPosition(allRetailerHits[0]!.retailer)!;
+		const hits = retailersNear(position[0], position[1], 5);
+		expect(hits[0]?.retailer.name).toBe(allRetailerHits[0]!.retailer.name);
 	});
 
 	it('lists every retailer and every city', () => {

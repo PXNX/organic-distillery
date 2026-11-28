@@ -5,6 +5,8 @@
 	import IconMapPin from '~icons/lucide/map-pin';
 	import DownloadButton from '#lib/ui/DownloadButton.svelte';
 	import PageHead from '#lib/ui/PageHead.svelte';
+	import RetailerMapCredit from '#lib/ui/RetailerMapCredit.svelte';
+	import RetailerMapLink from '#lib/ui/RetailerMapLink.svelte';
 	import Teaser from '#lib/ui/blocks/Teaser.svelte';
 	import * as m from '#lib/paraglide/messages.js';
 	import { openBasket } from '#lib/features/basket.svelte.js';
@@ -140,6 +142,7 @@
 								<span>{hit.retailer.zip}</span>
 							</span>
 							<span class="buy__group">{hit.group}</span>
+							<RetailerMapLink retailer={hit.retailer} />
 						</li>
 					{/each}
 				</ul>
@@ -161,6 +164,7 @@
 										<strong>{retailer.name}</strong>
 										<span>{retailer.street}</span>
 										<span>{retailer.zip}</span>
+										<RetailerMapLink {retailer} />
 									</li>
 								{/each}
 							</ul>
@@ -169,6 +173,7 @@
 				</section>
 			{/each}
 		{/if}
+		<RetailerMapCredit />
 	</section>
 
 	<div class="buy__download">
@@ -336,7 +341,7 @@
 
 	.buy__results li {
 		display: grid;
-		grid-template-columns: 9rem 2fr 1.2fr;
+		grid-template-columns: 9rem 2fr 1.2fr auto;
 		gap: 0.25rem 1rem;
 		padding: 0.65rem 0;
 		border-bottom: 1px solid var(--hairline);
@@ -400,7 +405,7 @@
 
 	.buy__country li {
 		display: grid;
-		grid-template-columns: 9rem 2fr 1.4fr 1.2fr;
+		grid-template-columns: 9rem 2fr 1.4fr 1.2fr auto;
 		gap: 0.25rem 1rem;
 		padding: 0.55rem 0;
 		border-bottom: 1px solid var(--hairline);
