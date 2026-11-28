@@ -70,6 +70,27 @@ export function formatEuro(value: number): string {
 	return `${value.toFixed(2).replace('.', ',')} €`;
 }
 
+/** Orders from this value onwards are shipped free of charge. */
+export const FREE_SHIPPING_THRESHOLD = 150;
+
+export interface ShippingProgress {
+	threshold: number;
+	remaining: number;
+	percent: number;
+	reached: boolean;
+}
+
+/** Progress towards free shipping, clamped to 0–100 %. */
+export function shippingProgress(total: number): ShippingProgress {
+	const reached = total >= FREE_SHIPPING_THRESHOLD;
+	return {
+		threshold: FREE_SHIPPING_THRESHOLD,
+		remaining: Math.max(0, FREE_SHIPPING_THRESHOLD - total),
+		percent: Math.min(100, Math.max(0, (total / FREE_SHIPPING_THRESHOLD) * 100)),
+		reached
+	};
+}
+
 /** Plain-text order used for the mailto checkout. */
 export function formatOrder(items: BasketItem[]): string {
 	const lines = items.map(

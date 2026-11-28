@@ -292,6 +292,59 @@ body .add-to-basket__button.is-added {
 	border-color: var(--hairline);
 }
 
+/* Free shipping: a small gold bar that fills as the basket grows. */
+.basket__shipping {
+	display: grid;
+	gap: 0.55rem;
+	padding: 0.85rem 1rem;
+	background: var(--recipe-paper, var(--panel-bg));
+	border: 1px solid color-mix(in srgb, var(--mystic-gold) 45%, transparent);
+}
+
+.basket__shipping p {
+	margin: 0;
+	font-size: 0.8rem;
+	line-height: 1.45;
+	color: var(--muted);
+}
+
+.basket__shipping p strong {
+	color: var(--text);
+	font-variant-numeric: tabular-nums;
+}
+
+.basket__shipping.is-reached p {
+	color: var(--mystic-gold);
+}
+
+.basket__shipping-track {
+	height: 4px;
+	overflow: hidden;
+	background: color-mix(in srgb, var(--mystic-gold) 20%, transparent);
+}
+
+.basket__shipping-track > span {
+	display: block;
+	height: 100%;
+	background: linear-gradient(90deg, var(--mystic-gold), #ffe7ad, var(--mystic-gold));
+	transition: width 0.4s cubic-bezier(0.2, 0.9, 0.25, 1);
+}
+
+.basket__shipping-hint {
+	display: flex;
+	align-items: center;
+	gap: 0.5rem;
+	font-size: 0.8rem;
+}
+
+.basket__shipping-hint svg {
+	flex: none;
+	width: 1.1rem;
+	fill: none;
+	stroke: var(--mystic-gold);
+	stroke-width: 1.4;
+}
+
 /* Basket lines */
 .basket__empty {
 	display: grid;

@@ -4,7 +4,8 @@ import {
 	basketCount,
 	basketTotal,
 	buildOrderMailto,
-	formatEuro
+	formatEuro,
+	shippingProgress
 } from '../src/lib/features/basket.js';
 import { essenceProduct, findEssence, findGin, ginProduct } from '../src/lib/content/catalog.js';
 import type { BasketItem } from '../src/lib/features/basket.js';
@@ -40,6 +41,22 @@ describe('basket math', () => {
 		expect(url.searchParams.get('subject')).toContain('Bestellung');
 		expect(url.searchParams.get('body')).toContain('Eucalyptus Geist');
 		expect(url.searchParams.get('body')).toContain('67,50 €');
+	});
+});
+
+describe('free shipping', () => {
+	it('shows what is missing up to the threshold', () => {
+		expect(shippingProgress(67.5)).toEqual({
+			threshold: 150,
+			remaining: 82.5,
+			percent: 45,
+			reached: false
+		});
+	});
+
+	it('clamps the bar once free shipping is reached', () => {
+		expect(shippingProgress(180)).toMatchObject({ remaining: 0, percent: 100, reached: true });
+		expect(shippingProgress(0)).toMatchObject({ remaining: 150, percent: 0, reached: false });
 	});
 });
 
