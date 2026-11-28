@@ -2,6 +2,7 @@
 	import ContactCard from '#lib/ui/ContactCard.svelte';
 	import Newsletter from '#lib/ui/Newsletter.svelte';
 	import PageHead from '#lib/ui/PageHead.svelte';
+	import SeasonalPick from '#lib/ui/SeasonalPick.svelte';
 	import Feature from '#lib/ui/blocks/Feature.svelte';
 	import Teaser from '#lib/ui/blocks/Teaser.svelte';
 	import { home } from '#lib/content/pages.js';
@@ -23,6 +24,8 @@
 {#each rest as feature (feature.image)}
 	<Feature title={feature.title} text={feature.text} image={feature.image} link={feature.link} />
 {/each}
+
+<SeasonalPick />
 
 {#if buyAt}
 	<Teaser
