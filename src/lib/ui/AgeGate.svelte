@@ -1,5 +1,6 @@
 <script lang="ts">
 	import { onMount } from 'svelte';
+	import * as m from '#lib/paraglide/messages.js';
 	import { attachAgeGate } from '#lib/features/age-gate.js';
 
 	let gate: HTMLElement;
@@ -24,31 +25,22 @@
 		<p class="age-gate__eyebrow">Organic Distillery · Bodensee</p>
 
 		<div class="age-gate__ask">
-			<h2 id="age-gate-title">Sind Sie mindestens 18&nbsp;Jahre alt?</h2>
-			<p id="age-gate-text">
-				Unsere Gins und Geiste enthalten Alkohol. Bitte bestätigen Sie Ihr Alter, um die Seite zu
-				betreten.
-			</p>
+			<h2 id="age-gate-title">{m.age_title()}</h2>
+			<p id="age-gate-text">{m.age_text()}</p>
 			<div class="age-gate__actions">
 				<button type="button" class="age-gate__yes" data-age-answer="yes">
-					Ja, ich bin über 18
+					{m.age_yes()}
 				</button>
-				<button type="button" class="age-gate__no" data-age-answer="no">Nein</button>
+				<button type="button" class="age-gate__no" data-age-answer="no">{m.age_no()}</button>
 			</div>
 		</div>
 
 		<div class="age-gate__declined" aria-live="polite">
-			<h2>Bis bald!</h2>
-			<p>
-				Unsere Destillate sind erst ab 18&nbsp;Jahren. Schauen Sie gerne wieder vorbei, wenn es so
-				weit ist.
-			</p>
-			<button type="button" class="age-gate__no" data-age-answer="retry">Zurück</button>
+			<h2>{m.age_goodbye()}</h2>
+			<p>{m.age_goodbye_text()}</p>
+			<button type="button" class="age-gate__no" data-age-answer="retry">{m.age_retry()}</button>
 		</div>
 
-		<p class="age-gate__note">
-			Diese Seite verwendet Cookies. Durch die weitere Nutzung der Webseite stimmen Sie der
-			Verwendung von Cookies zu.
-		</p>
+		<p class="age-gate__note">{m.age_note()}</p>
 	</div>
 </div>

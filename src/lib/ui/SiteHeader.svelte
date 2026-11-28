@@ -4,7 +4,19 @@
 	import IconClose from '~icons/lucide/x';
 	import IconFacebook from '~icons/simple-icons/facebook';
 	import IconInstagram from '~icons/simple-icons/instagram';
+	import LocaleSwitcher from './LocaleSwitcher.svelte';
+	import * as m from '#lib/paraglide/messages.js';
 	import { isCurrent, navigation, SITE_NAME, social } from '#lib/content/site.js';
+
+	const navLabels: Record<string, () => string> = {
+		'/organic-distillery': m.nav_distillery,
+		'/ginn-ginnie': m.nav_gins,
+		'/essenzen': m.nav_essences,
+		'/brand-geist': m.nav_brand,
+		'/bezug': m.nav_shop,
+		'/kontakt': m.nav_contact,
+		'/ueber-uns': m.nav_about
+	};
 
 	let open = $state(false);
 
@@ -24,23 +36,24 @@
 
 <header class="site-header" class:is-open={open}>
 	<div class="site-header__bar">
-		<a class="site-header__logo" href="/" aria-label={`${SITE_NAME} – Startseite`}>
+		<a class="site-header__logo" href="/" aria-label={`${SITE_NAME} – ${m.nav_home()}`}>
 			<img src="/icons/brand-mark.svg" alt="" width="36" height="36" />
 		</a>
 
-		<nav id="site-nav" class="site-header__nav" aria-label="Hauptnavigation">
+		<nav id="site-nav" class="site-header__nav" aria-label={m.nav_main()}>
 			<ul>
 				{#each navigation as item (item.href)}
 					<li>
 						<a
 							href={item.href}
 							aria-current={isCurrent(page.url.pathname, item.href) ? 'page' : undefined}
-							>{item.label}</a
+							>{navLabels[item.href]?.() ?? item.label}</a
 						>
 					</li>
 				{/each}
 			</ul>
 			<div class="site-header__social">
+				<LocaleSwitcher />
 				<a href={social.facebook} target="_blank" rel="noopener noreferrer" aria-label="Facebook">
 					<IconFacebook aria-hidden="true" />
 				</a>
@@ -55,7 +68,7 @@
 			class="site-header__toggle"
 			aria-expanded={open}
 			aria-controls="site-nav"
-			aria-label={open ? 'Menü schließen' : 'Menü öffnen'}
+			aria-label={open ? m.nav_close() : m.nav_open()}
 			onclick={() => (open = !open)}
 		>
 			{#if open}<IconClose aria-hidden="true" />{:else}<IconMenu aria-hidden="true" />{/if}

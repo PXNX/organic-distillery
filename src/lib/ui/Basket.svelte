@@ -1,6 +1,7 @@
 <script lang="ts">
 	import { flip } from 'svelte/animate';
 	import { fade, fly } from 'svelte/transition';
+	import * as m from '#lib/paraglide/messages.js';
 	import { basket, basketUi } from '#lib/features/basket.svelte.js';
 	import { buildOrderMailto, formatEuro, shippingProgress } from '#lib/features/basket.js';
 	import { shopMockMode } from '#lib/features/shop/config.js';
@@ -54,12 +55,12 @@
 	>
 		<header class="basket__header">
 			<span class="basket__ornament" aria-hidden="true">◇</span>
-			<h2 id="basket-title">Ihr Warenkorb</h2>
+			<h2 id="basket-title">{m.basket_title()}</h2>
 			<button
 				type="button"
 				class="basket__close"
 				onclick={close}
-				aria-label="Schließen"
+				aria-label={m.basket_close()}
 				bind:this={closeButton}
 			>
 				×
@@ -69,14 +70,14 @@
 		{#if basket.items.length === 0}
 			<div class="basket__empty" in:fade={{ duration: motion(180) }}>
 				<span class="basket__empty-ornament" aria-hidden="true">◇</span>
-				<p>Noch nichts ausgewählt.<br />Stellen Sie sich ein Destillat zusammen.</p>
+				<p>{m.basket_empty()}<br />{m.basket_empty_extra()}</p>
 				<p class="basket__shipping-hint">
 					<svg viewBox="0 0 24 24" aria-hidden="true"
 						><path
 							d="M3 7h11v9H3zM14 10h4l3 3v3h-7zM7 19a2 2 0 1 0 0-4 2 2 0 0 0 0 4zm10 0a2 2 0 1 0 0-4 2 2 0 0 0 0 4z"
 						/></svg
 					>
-					Ab {formatEuro(shipping.threshold)} liefern wir versandkostenfrei.
+					{m.basket_free_shipping({ amount: formatEuro(shipping.threshold) })}
 				</p>
 				<div class="basket__empty-links">
 					<a class="btn" href="/ginn-ginnie/" onclick={close}>Ginn &amp; Ginnie</a>
@@ -87,15 +88,15 @@
 			<div class="basket__shipping" class:is-reached={shipping.reached}>
 				<p>
 					{#if shipping.reached}
-						<span aria-hidden="true">✧</span> Gratisversand erreicht – wir übernehmen den Versand.
+						<span aria-hidden="true">✧</span> {m.basket_free_reached()}
 					{:else}
-						Noch <strong>{formatEuro(shipping.remaining)}</strong> bis zum Gratisversand.
+						{m.basket_free_remaining({ amount: formatEuro(shipping.remaining) })}
 					{/if}
 				</p>
 				<div
 					class="basket__shipping-track"
 					role="progressbar"
-					aria-label="Fortschritt bis zum Gratisversand"
+					aria-label={m.basket_free_progress()}
 					aria-valuenow={Math.round(shipping.percent)}
 					aria-valuemin="0"
 					aria-valuemax="100"
@@ -145,15 +146,12 @@
 
 			<div class="basket__footer">
 				<div class="basket__total">
-					<span>Gesamt</span>
+					<span>{m.basket_total()}</span>
 					{#key basket.total}
 						<strong in:fade={{ duration: motion(200) }}>{formatEuro(basket.total)}</strong>
 					{/key}
 				</div>
-				<p class="basket__note">
-					Die Bestellung wird als E-Mail vorbereitet – Versandkosten und Zahlung stimmen wir
-					persönlich mit Ihnen ab.
-				</p>
+				<p class="basket__note">{m.basket_note()}</p>
 				{#if shopMockMode}
 					<p class="basket__mock">Mock-Modus – es wird keine echte Bestellung versendet.</p>
 				{/if}
@@ -161,10 +159,10 @@
 					class="btn basket__checkout"
 					href={mailto}
 					onclick={() => trackEvent('basket_checkout', { items: basket.count })}
-					>Bestellung per E-Mail senden</a
+					>{m.basket_checkout()}</a
 				>
 				<button type="button" class="basket__clear" onclick={() => basket.clear()}
-					>Warenkorb leeren</button
+					>{m.basket_clear()}</button
 				>
 			</div>
 		{/if}

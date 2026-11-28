@@ -1,6 +1,9 @@
 <script lang="ts">
 	import { onMount, type Snippet } from 'svelte';
 	import AddToBasket from './AddToBasket.svelte';
+	import * as m from '#lib/paraglide/messages.js';
+	import { getLocale } from '#lib/paraglide/runtime.js';
+	import { englishFamilyName, productTranslations } from '#lib/content/en.js';
 	import { catalog } from '#lib/content/catalog.js';
 	import type { ProductPage } from '#lib/content/product-page.js';
 	import type { Product } from '#lib/features/basket.js';
@@ -17,7 +20,10 @@
 		reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 	});
 
-	const familyLabel = (name: string) => name.charAt(0) + name.slice(1).toLowerCase();
+	const english = $derived(getLocale() === 'en');
+	const translation = $derived(english ? productTranslations[path] : undefined);
+	const familyLabel = (name: string) =>
+		english ? englishFamilyName(name) : name.charAt(0) + name.slice(1).toLowerCase();
 	const siblings = $derived(
 		catalog.filter(
 			(entry) => entry.group === (page.kind === 'gin' ? 'Gin' : 'Essenz') && entry.path !== path
@@ -111,12 +117,12 @@
 			<div class="stage__shadow" aria-hidden="true"></div>
 
 			{#if page.prev}
-				<a class="stage__arrow stage__arrow--prev" href={page.prev} aria-label="Vorheriges Produkt">
+				<a class="stage__arrow stage__arrow--prev" href={page.prev} aria-label={m.product_prev()}>
 					<span aria-hidden="true">‹</span>
 				</a>
 			{/if}
 			{#if page.next}
-				<a class="stage__arrow stage__arrow--next" href={page.next} aria-label="Nächstes Produkt">
+				<a class="stage__arrow stage__arrow--next" href={page.next} aria-label={m.product_next()}>
 					<span aria-hidden="true">›</span>
 				</a>
 			{/if}
@@ -127,7 +133,7 @@
 				{#if page.family}
 					<span class="product__family">{page.family.name}</span>
 				{/if}
-				<span>{page.kind === 'gin' ? 'Organic Dry Gin' : 'Organic Essenz'}</span>
+				<span>{page.kind === 'gin' ? m.product_gin() : m.product_essence()}</span>
 			</p>
 			<h1 class="product__name">{page.name}</h1>
 			{#if page.drawing}
@@ -138,16 +144,16 @@
 					<li>{entry}</li>
 				{/each}
 			</ul>
-			<p class="product__lead">{page.lead}</p>
+			<p class="product__lead">{translation?.lead ?? page.lead}</p>
 
 			{#if product}
 				<AddToBasket {product} />
 			{/if}
 
 			<ul class="product__promises">
-				<li><span aria-hidden="true">◇</span> Biologisch</li>
-				<li><span aria-hidden="true">◇</span> Von Hand destilliert</li>
-				<li><span aria-hidden="true">◇</span> Bodensee</li>
+				<li><span aria-hidden="true">◇</span> {m.product_promise_bio()}</li>
+				<li><span aria-hidden="true">◇</span> {m.product_promise_handmade()}</li>
+				<li><span aria-hidden="true">◇</span> {m.product_promise_region()}</li>
 			</ul>
 		</div>
 	</section>
@@ -156,14 +162,14 @@
 		<section class="product__details">
 			{#if page.aroma}
 				<div class="detail-card">
-					<h2>Aromabeschreibung</h2>
-					<p>{page.aroma}</p>
+					<h2>{m.product_aroma()}</h2>
+					<p>{translation?.aroma ?? page.aroma}</p>
 				</div>
 			{/if}
 
 			{#if page.pairings.length > 0}
 				<div class="detail-card detail-card--pairings">
-					<h2>Passt zu</h2>
+					<h2>{m.product_pairings()}</h2>
 					<ul>
 						{#each page.pairings as pairing (pairing.group)}
 							<li>
@@ -186,7 +192,7 @@
 	{#if siblings.length > 0}
 		<section class="product__siblings" aria-labelledby="siblings-title">
 			<h2 id="siblings-title">
-				{page.kind === 'gin' ? 'Der zweite Gin' : 'Weitere Essenzen'}
+				{page.kind === 'gin' ? m.product_siblings_gin() : m.product_siblings_essence()}
 			</h2>
 			<ul>
 				{#each siblings as entry (entry.path)}
