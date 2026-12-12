@@ -6,6 +6,7 @@
 	import { buildOrderMailto, formatEuro, shippingProgress } from '#lib/features/basket.js';
 	import { shopMockMode } from '#lib/features/shop/config.js';
 	import { trackEvent } from '#lib/features/telemetry.js';
+	import MockCheckout from './MockCheckout.svelte';
 
 	const mailto = $derived(buildOrderMailto(basket.items));
 	const shipping = $derived(shippingProgress(basket.total));
@@ -14,6 +15,7 @@
 	const motion = (duration: number) => (reduceMotion ? 0 : duration);
 
 	let closeButton = $state<HTMLButtonElement | null>(null);
+	let mockCheckout = $state(false);
 
 	function close() {
 		basketUi.open = false;
@@ -80,8 +82,8 @@
 					{m.basket_free_shipping({ amount: formatEuro(shipping.threshold) })}
 				</p>
 				<div class="basket__empty-links">
-					<a class="btn" href="/ginn-ginnie/" onclick={close}>Ginn &amp; Ginnie</a>
-					<a class="btn" href="/essenzen/" onclick={close}>Essenzen</a>
+					<a class="mystic-btn" href="/ginn-ginnie/" onclick={close}>Ginn &amp; Ginnie</a>
+					<a class="mystic-btn" href="/essenzen/" onclick={close}>Essenzen</a>
 				</div>
 			</div>
 		{:else}
@@ -116,19 +118,21 @@
 							<strong>{item.name}</strong>
 							<span>{item.label} · {formatEuro(item.price)}</span>
 						</div>
-						<div class="basket__quantity">
+						<div class="basket__quantity join">
 							<button
 								type="button"
+								class="join-item"
 								onclick={() => basket.setQuantity(index, item.quantity - 1)}
 								aria-label="Menge verringern">−</button
 							>
 							{#key item.quantity}
-								<span class="basket__qty" in:fly={{ y: -6, duration: motion(160) }}
+								<span class="basket__qty join-item" in:fly={{ y: -6, duration: motion(160) }}
 									>{item.quantity}</span
 								>
 							{/key}
 							<button
 								type="button"
+								class="join-item"
 								onclick={() => basket.setQuantity(index, item.quantity + 1)}
 								aria-label="Menge erhöhen">+</button
 							>
@@ -154,17 +158,30 @@
 				<p class="basket__note">{m.basket_note()}</p>
 				{#if shopMockMode}
 					<p class="basket__mock">Mock-Modus – es wird keine echte Bestellung versendet.</p>
+					<button
+						type="button"
+						class="mystic-btn basket__checkout"
+						onclick={() => {
+							mockCheckout = true;
+							trackEvent('basket_checkout', { items: basket.count, mock: true });
+						}}>{m.basket_checkout()}</button
+					>
+				{:else}
+					<a
+						class="mystic-btn basket__checkout"
+						href={mailto}
+						onclick={() => trackEvent('basket_checkout', { items: basket.count })}
+						>{m.basket_checkout()}</a
+					>
 				{/if}
-				<a
-					class="btn basket__checkout"
-					href={mailto}
-					onclick={() => trackEvent('basket_checkout', { items: basket.count })}
-					>{m.basket_checkout()}</a
-				>
 				<button type="button" class="basket__clear" onclick={() => basket.clear()}
 					>{m.basket_clear()}</button
 				>
 			</div>
 		{/if}
 	</div>
+{/if}
+
+{#if mockCheckout}
+	<MockCheckout onClose={() => (mockCheckout = false)} />
 {/if}

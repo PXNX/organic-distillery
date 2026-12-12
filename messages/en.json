@@ -91,5 +91,20 @@
 	"season_summer": "Summer",
 	"season_autumn": "Autumn",
 	"season_discover": "Discover the essence",
-	"season_add": "Add to basket"
+	"season_add": "Add to basket",
+	"mock_checkout_title": "Mock order",
+	"mock_checkout_intro": "This is a test order – nothing is shipped or charged.",
+	"mock_checkout_name": "Name",
+	"mock_checkout_email": "Email",
+	"mock_checkout_date": "Pickup date",
+	"mock_checkout_note": "Note (optional)",
+	"mock_checkout_submit": "Place order",
+	"mock_checkout_cancel": "Cancel",
+	"mock_checkout_close": "Close",
+	"mock_checkout_error": "Please check your details.",
+	"mock_checkout_done": "Order placed",
+	"mock_checkout_reference": "Reference",
+	"mock_checkout_total": "Total",
+	"mock_checkout_copy": "Copy confirmation",
+	"mock_checkout_copied": "Copied"
 }

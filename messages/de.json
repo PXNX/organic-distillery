@@ -91,5 +91,20 @@
 	"season_summer": "Sommer",
 	"season_autumn": "Herbst",
 	"season_discover": "Essenz entdecken",
-	"season_add": "In den Warenkorb"
+	"season_add": "In den Warenkorb",
+	"mock_checkout_title": "Mock-Bestellung",
+	"mock_checkout_intro": "Dies ist eine Testbestellung – es wird nichts versendet oder berechnet.",
+	"mock_checkout_name": "Name",
+	"mock_checkout_email": "E-Mail",
+	"mock_checkout_date": "Abholdatum",
+	"mock_checkout_note": "Notiz (optional)",
+	"mock_checkout_submit": "Bestellung aufgeben",
+	"mock_checkout_cancel": "Abbrechen",
+	"mock_checkout_close": "Schließen",
+	"mock_checkout_error": "Bitte prüfen Sie Ihre Angaben.",
+	"mock_checkout_done": "Bestellung angelegt",
+	"mock_checkout_reference": "Referenz",
+	"mock_checkout_total": "Gesamt",
+	"mock_checkout_copy": "Bestätigung kopieren",
+	"mock_checkout_copied": "Kopiert"
 }
