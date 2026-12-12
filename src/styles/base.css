@@ -34,6 +34,38 @@
 	--content: 60rem;
 	--gutter: clamp(1rem, 4vw, 1.5rem);
 	--header-height: 4.625rem;
+	--sidebar-width: 15rem;
+
+	/* Map the daisyUI theme onto the mystic palette. */
+	--color-base-100: var(--page-bg);
+	--color-base-200: var(--plate-bg);
+	--color-base-300: var(--hairline);
+	--color-base-content: var(--text);
+	--color-primary: var(--mystic-gold);
+	--color-primary-content: var(--mystic-ink);
+	--color-secondary: var(--muted);
+	--color-secondary-content: var(--page-bg);
+	--color-accent: var(--mystic-gold);
+	--color-accent-content: var(--mystic-ink);
+	--color-neutral: var(--mystic-ink);
+	--color-neutral-content: var(--mystic-parchment);
+	--color-info: #6b8fb5;
+	--color-info-content: #0b1620;
+	--color-success: #5f8f5f;
+	--color-success-content: #0b160b;
+	--color-warning: #b58a3c;
+	--color-warning-content: #1a1206;
+	--color-error: #b5544b;
+	--color-error-content: #1a0705;
+	--radius-selector: 0.25rem;
+	--radius-field: 0.25rem;
+	--radius-box: 0.5rem;
+	--size-selector: 0.25rem;
+	--size-field: 0.25rem;
+	--border: 1px;
+	--depth: 0;
+	--noise: 0;
+
 	color-scheme: light;
 }
 
@@ -67,6 +99,12 @@ html {
 	-moz-osx-font-smoothing: grayscale;
 	text-size-adjust: 100%;
 	scroll-padding-top: calc(var(--header-height) + 1rem);
+}
+
+@media (min-width: 1024px) {
+	html {
+		scroll-padding-top: 1rem;
+	}
 }
 
 body {
@@ -178,7 +216,7 @@ button {
 }
 
 /* The one button: gold outline, fills on hover. */
-.btn {
+.mystic-btn {
 	display: inline-flex;
 	align-items: center;
 	justify-content: center;
@@ -197,32 +235,32 @@ button {
 		color 0.25s ease;
 }
 
-.btn:hover {
+.mystic-btn:hover {
 	background: var(--mystic-gold);
 	color: var(--mystic-ink);
 }
 
-.btn--solid {
+.mystic-btn--solid {
 	background: var(--mystic-gold);
 	color: var(--mystic-ink);
 }
 
-.btn--solid:hover {
+.mystic-btn--solid:hover {
 	background: transparent;
 	color: var(--mystic-gold);
 }
 
-.btn--light {
+.mystic-btn--light {
 	border-color: var(--mystic-parchment);
 	color: var(--mystic-parchment);
 }
 
-.btn--light:hover {
+.mystic-btn--light:hover {
 	background: var(--mystic-parchment);
 	color: var(--mystic-ink);
 }
 
-.btn--wide {
+.mystic-btn--wide {
 	padding-inline: 3.5rem;
 }
 
@@ -245,4 +283,15 @@ button {
 		opacity: 1;
 		transform: none;
 	}
+}
+
+/*
+ * Long marketing pages: let the browser skip layout and paint for sections
+ * that are far outside the viewport. The intrinsic size keeps the scrollbar
+ * stable while a section has not been rendered yet.
+ */
+main > section,
+main > article > section {
+	content-visibility: auto;
+	contain-intrinsic-size: auto 40rem;
 }

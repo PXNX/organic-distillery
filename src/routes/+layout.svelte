@@ -78,12 +78,14 @@
 {:else}
 	<AgeGate />
 
-	<div class="site">
+	<div class="site flex flex-col lg:flex-row">
 		<SiteHeader />
-		<main id="main">
-			{@render children()}
-		</main>
-		<SiteFooter />
+		<div class="lg:min-w-0 lg:flex-1">
+			<main id="main">
+				{@render children()}
+			</main>
+			<SiteFooter />
+		</div>
 	</div>
 
 	<BasketButton />
@@ -91,7 +93,10 @@
 	<InstallHint raised />
 
 	{#if shopMockMode}
-		<div class="shop-mock-banner" role="status">
+		<div
+			class="shop-mock-banner fixed inset-x-0 bottom-0 z-[4300] alert justify-center rounded-none border-x-0 border-b-0 py-2 text-sm alert-warning"
+			role="status"
+		>
 			Shop-Mock-Modus aktiv – Bestellungen werden nicht versendet.
 		</div>
 	{/if}

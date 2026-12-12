@@ -6,8 +6,8 @@
 
 	let { product }: { product: Product } = $props();
 
-	let selected = $state<string | undefined>(undefined);
-	let variantId = $derived(selected ?? product.variants[0]?.id ?? '');
+	let selected = $state('');
+	let variantId = $derived(selected || product.variants[0]?.id || '');
 	let quantity = $state(1);
 	let added = $state(false);
 	let timer: ReturnType<typeof setTimeout> | undefined;
@@ -29,7 +29,11 @@
 		{#if product.variants.length > 1}
 			<label>
 				<span>{m.shop_size()}</span>
-				<select bind:value={selected}>
+				<select
+					class="select-bordered select min-w-28 select-sm"
+					value={variantId}
+					onchange={(event) => (selected = event.currentTarget.value)}
+				>
 					{#each product.variants as option (option.id)}
 						<option value={option.id}>{option.label}</option>
 					{/each}
@@ -38,13 +42,19 @@
 		{/if}
 		<label>
 			<span>{m.shop_quantity()}</span>
-			<input type="number" min="1" max="99" bind:value={quantity} />
+			<input
+				class="input-bordered input w-20 input-sm"
+				type="number"
+				min="1"
+				max="99"
+				bind:value={quantity}
+			/>
 		</label>
 	</div>
 
 	<button
 		type="button"
-		class="btn add-to-basket__button"
+		class="mystic-btn add-to-basket__button"
 		class:is-added={added}
 		onclick={add}
 		disabled={!variant || quantity < 1}

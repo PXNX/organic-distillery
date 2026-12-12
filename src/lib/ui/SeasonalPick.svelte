@@ -51,8 +51,8 @@
 			<h2 id="season-title">{essence.name}</h2>
 			<p class="season__note">{note}</p>
 			<div class="season__actions">
-				<a class="btn" href={`/essenzen/${essence.slug}`}>{m.season_discover()}</a>
-				<button type="button" class="btn btn--solid" onclick={add}>
+				<a class="mystic-btn" href={`/essenzen/${essence.slug}`}>{m.season_discover()}</a>
+				<button type="button" class="mystic-btn mystic-btn--solid" onclick={add}>
 					{m.season_add()} · 50 ml
 				</button>
 			</div>
@@ -130,7 +130,7 @@
 		gap: 0.75rem;
 	}
 
-	.season__actions .btn {
+	.season__actions .mystic-btn {
 		margin: 0;
 	}
 

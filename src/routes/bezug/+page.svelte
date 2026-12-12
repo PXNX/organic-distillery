@@ -83,11 +83,13 @@
 		<h2 id="direct-title">Direkt bei uns bestellen</h2>
 		<p>Mit Postversand – über den Warenkorb oder per E-Mail.</p>
 		<div class="buy__actions">
-			<button type="button" class="btn btn--solid" onclick={() => openBasket()}>
+			<button type="button" class="mystic-btn mystic-btn--solid" onclick={() => openBasket()}>
 				<IconCart aria-hidden="true" />
 				{m.basket_open()}
 			</button>
-			<a class="btn" href={`mailto:${contact.email}`}><IconMail aria-hidden="true" /> Per E-Mail</a>
+			<a class="mystic-btn" href={`mailto:${contact.email}`}
+				><IconMail aria-hidden="true" /> Per E-Mail</a
+			>
 		</div>
 	</section>
 
@@ -107,7 +109,7 @@
 					<button type="button" onclick={reset} aria-label={m.retailer_clear()}>×</button>
 				{/if}
 			</div>
-			<button type="button" class="btn buy__near" onclick={locate} disabled={locating}>
+			<button type="button" class="mystic-btn buy__near" onclick={locate} disabled={locating}>
 				<IconMapPin aria-hidden="true" />
 				{locating ? m.retailer_locating() : m.retailer_near_me()}
 			</button>

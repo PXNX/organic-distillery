@@ -73,10 +73,15 @@
 						class="compass__family"
 						class:is-dim={family !== null && family !== arc.family.name}
 						role="button"
-						tabindex="-1"
+						tabindex="0"
+						aria-pressed={family === arc.family.name}
 						aria-label={`${arc.family.name} filtern`}
 						onclick={() => toggleFamily(arc.family.name)}
-						onkeydown={(event) => event.key === 'Enter' && toggleFamily(arc.family.name)}
+						onkeydown={(event) => {
+							if (event.key !== 'Enter' && event.key !== ' ') return;
+							event.preventDefault();
+							toggleFamily(arc.family.name);
+						}}
 					>
 						<path d={arc.path} style={`fill: ${arc.family.color}`} />
 						<text>
@@ -133,7 +138,7 @@
 					{#key activeEssence.path}
 						<div class="compass-card" style={`--family: ${activeFamily.color}`}>
 							{#if bottleFor(activeEssence.path)}
-								<img src={bottleFor(activeEssence.path)} alt="" />
+								<img src={bottleFor(activeEssence.path)} alt="" loading="lazy" decoding="async" />
 							{/if}
 							<div>
 								<span class="compass-card__family">{activeFamily.name}</span>

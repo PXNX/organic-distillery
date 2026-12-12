@@ -1,11 +1,14 @@
 <script lang="ts">
+	import IconChevronDown from '~icons/lucide/chevron-down';
 	import * as m from '#lib/paraglide/messages.js';
 	import { getLocale, locales, setLocale, type Locale } from '#lib/paraglide/runtime.js';
 	import { trackEvent } from '#lib/features/telemetry.js';
 
 	let current = $state<Locale>(getLocale());
+	let menu = $state<HTMLDetailsElement | null>(null);
 
 	function choose(locale: Locale) {
+		menu?.removeAttribute('open');
 		if (locale === current) return;
 		trackEvent('locale_change', { locale });
 		// A full navigation makes the statically prerendered pages pick up the
@@ -15,17 +18,26 @@
 	}
 </script>
 
-<div class="locale-switch" role="group" aria-label={m.locale_label()}>
-	{#each locales as locale (locale)}
-		<button
-			type="button"
-			class:is-current={current === locale}
-			lang={locale}
-			aria-pressed={current === locale}
-			aria-label={locale === 'de' ? 'Deutsch' : 'English'}
-			onclick={() => choose(locale)}
-		>
-			{locale.toUpperCase()}
-		</button>
-	{/each}
-</div>
+<details class="dropdown dropdown-top" bind:this={menu}>
+	<summary class="btn gap-1 btn-ghost btn-sm" aria-label={m.locale_label()}>
+		<span lang={current}>{current.toUpperCase()}</span>
+		<IconChevronDown aria-hidden="true" />
+	</summary>
+	<ul
+		class="dropdown-content menu z-50 w-40 rounded-box border border-base-300 bg-base-100 p-2 shadow-lg"
+	>
+		{#each locales as locale (locale)}
+			<li>
+				<button
+					type="button"
+					lang={locale}
+					class:menu-active={current === locale}
+					aria-current={current === locale ? 'true' : undefined}
+					onclick={() => choose(locale)}
+				>
+					{locale === 'de' ? 'Deutsch' : 'English'}
+				</button>
+			</li>
+		{/each}
+	</ul>
+</details>

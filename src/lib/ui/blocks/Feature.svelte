@@ -30,7 +30,9 @@
 			{#if title}<h2>{title}</h2>{/if}
 			{#if text}<p>{text}</p>{/if}
 			<!-- eslint-disable-next-line svelte/no-navigation-without-resolve -- content links are root-relative paths or external URLs -->
-			{#if link}<a class="btn btn--light btn--wide" href={link.href}>{link.label}</a>{/if}
+			{#if link}<a class="mystic-btn mystic-btn--light mystic-btn--wide" href={link.href}
+					>{link.label}</a
+				>{/if}
 		</div>
 	{/if}
 </section>
@@ -43,6 +45,13 @@
 		min-height: 28rem;
 		overflow: hidden;
 		background: var(--mystic-ink);
+	}
+
+	/* The desktop sidebar frees the top bar's vertical space. */
+	@media (min-width: 1024px) {
+		.feature {
+			height: 100svh;
+		}
 	}
 
 	.feature__image {

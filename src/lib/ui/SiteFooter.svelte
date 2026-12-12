@@ -45,7 +45,7 @@
 </script>
 
 <footer class="site-footer">
-	<div class="footer container">
+	<div class="container footer">
 		<div class="footer__brand">
 			<span class="footer__mark" aria-hidden="true">◇</span>
 			<a class="footer__wordmark" href="/">Organic Distillery</a>
@@ -127,7 +127,7 @@
 		<span>Bodensee · Germany</span>
 		<button
 			type="button"
-			class="footer__theme"
+			class="btn gap-2 border border-primary btn-ghost px-2 text-primary btn-sm"
 			onclick={toggleTheme}
 			aria-label={theme === 'dark' ? m.footer_theme_light() : m.footer_theme_dark()}
 		>

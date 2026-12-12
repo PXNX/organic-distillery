@@ -1,44 +1,5 @@
 /* Shared UI pieces outside the page blocks: footer, forms, floating shop controls. */
 
-/* Language switch in the header and footer. */
-.locale-switch {
-	display: inline-flex;
-	align-items: center;
-	gap: 0.15rem;
-}
-
-.locale-switch button {
-	padding: 0.25rem 0.4rem;
-	background: none;
-	border: 1px solid transparent;
-	color: var(--mystic-gold);
-	font: inherit;
-	font-size: 0.7rem;
-	letter-spacing: 0.1em;
-	cursor: pointer;
-	opacity: 0.65;
-	transition: opacity 0.2s ease;
-}
-
-.locale-switch button:hover,
-.locale-switch button.is-current {
-	opacity: 1;
-}
-
-.locale-switch button.is-current {
-	border-bottom-color: currentColor;
-}
-
-.site-footer::before {
-	content: '';
-	position: absolute;
-	inset: 0;
-	pointer-events: none;
-	background-image:
-		repeating-linear-gradient(45deg, transparent 0 18px, rgb(176 141 87 / 12%) 18px 19px),
-		repeating-linear-gradient(-45deg, transparent 0 18px, rgb(176 141 87 / 12%) 18px 19px);
-}
-
 .site-footer {
 	position: relative;
 	overflow: hidden;
@@ -180,24 +141,6 @@
 	color: var(--muted);
 	position: relative;
 	z-index: 1;
-}
-
-.footer__theme {
-	display: inline-flex;
-	align-items: center;
-	gap: 0.5rem;
-	padding: 0.4rem 0.8rem;
-	background: none;
-	border: 1px solid var(--mystic-gold);
-	color: var(--mystic-gold);
-	font: inherit;
-	font-size: 0.72rem;
-	cursor: pointer;
-}
-
-.footer__theme:hover {
-	background: var(--mystic-gold);
-	color: var(--mystic-ink);
 }
 
 @media (max-width: 1023px) {
@@ -419,7 +362,8 @@
 	transition:
 		transform 0.2s ease,
 		background 0.2s ease,
-		color 0.2s ease;
+		color 0.2s ease,
+		opacity 0.2s ease;
 }
 
 .shop-button:hover {
@@ -491,40 +435,13 @@
 	cursor: pointer;
 }
 
-.shop-mock-banner {
-	position: fixed;
-	inset: auto 0 0;
-	z-index: 5000;
-	background: #111;
-	color: #fff;
-	padding: 0.6rem 1rem;
-	text-align: center;
-	font-size: 0.875rem;
+/* Keep the floating controls clear of the mock-mode notice. */
+body:has(.shop-mock-banner) .shop-button {
+	bottom: 3.5rem;
 }
 
-.mock-order-confirmation {
-	max-width: min(32rem, calc(100% - 2rem));
-	padding: 1.5rem;
-	border: 1px solid #000;
-	box-sizing: border-box;
-}
-
-.mock-order-confirmation pre {
-	white-space: pre-wrap;
-	margin: 0 0 1rem;
-	font: inherit;
-}
-
-.mock-order-confirmation::backdrop {
-	background: rgb(0 0 0 / 50%);
-}
-
-.shop-button {
-	transition:
-		transform 0.2s ease,
-		background 0.2s ease,
-		color 0.2s ease,
-		opacity 0.2s ease;
+body:has(.shop-mock-banner) .install-hint {
+	bottom: 7.5rem;
 }
 
 .footer__theme-icon {

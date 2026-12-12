@@ -242,15 +242,22 @@
 
 	<ol class="gin-process__steps">
 		{#each steps as step (step.number)}
-			<li
-				class="gin-process__step"
-				class:is-active={active === step.key}
-				onmouseenter={() => (active = step.key)}
-				onmouseleave={() => (active = null)}
-			>
+			<li class="gin-process__step" class:is-active={active === step.key}>
+				<button
+					type="button"
+					class="gin-process__trigger"
+					aria-pressed={active === step.key}
+					aria-labelledby={`step-${step.number}-title`}
+					aria-describedby={`step-${step.number}-text`}
+					onmouseenter={() => (active = step.key)}
+					onmouseleave={() => (active = null)}
+					onfocus={() => (active = step.key)}
+					onblur={() => (active = null)}
+					onclick={() => (active = active === step.key ? null : step.key)}
+				></button>
 				<span class="gin-process__number" aria-hidden="true">{step.number}</span>
-				<h3>{step.title}</h3>
-				<p>{step.text}</p>
+				<h3 id={`step-${step.number}-title`}>{step.title}</h3>
+				<p id={`step-${step.number}-text`}>{step.text}</p>
 			</li>
 		{/each}
 	</ol>

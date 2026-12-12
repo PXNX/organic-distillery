@@ -283,10 +283,20 @@
 }
 
 .gin-process__step.is-active,
-.gin-process__step:focus-visible {
+.gin-process__step:has(.gin-process__trigger:focus-visible) {
 	border-color: var(--mystic-gold);
 	box-shadow: 0 10px 24px var(--shadow);
 	outline: none;
+}
+
+.gin-process__trigger {
+	position: absolute;
+	inset: 0;
+	z-index: 1;
+	width: 100%;
+	height: 100%;
+	opacity: 0;
+	cursor: pointer;
 }
 
 .gin-process__number {

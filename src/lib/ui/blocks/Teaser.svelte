@@ -36,7 +36,7 @@
 			<div class="teaser__actions">
 				{#each actions as action (action.href)}
 					<!-- eslint-disable-next-line svelte/no-navigation-without-resolve -- content links are root-relative paths or external URLs -->
-					<a class="btn" href={action.href}>{action.label}</a>
+					<a class="mystic-btn" href={action.href}>{action.label}</a>
 				{/each}
 			</div>
 		{/if}

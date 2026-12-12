@@ -19,7 +19,7 @@
 					{#if item.kind === 'pdf'}
 						<DownloadButton href={item.href} title="Artikel" meta="PDF · Lesen" compact />
 					{:else}
-						<a class="btn" href={item.href} target="_blank" rel="noopener noreferrer">
+						<a class="mystic-btn" href={item.href} target="_blank" rel="noopener noreferrer">
 							{#if item.kind === 'film'}<IconFilm aria-hidden="true" /> Film{:else}<IconExternal
 									aria-hidden="true"
 								/> Link{/if}
@@ -73,7 +73,7 @@
 		justify-self: end;
 	}
 
-	.press__action .btn {
+	.press__action .mystic-btn {
 		min-height: 2.4rem;
 		padding-block: 0.4rem 0.3rem;
 	}

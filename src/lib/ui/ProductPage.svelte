@@ -61,7 +61,7 @@
 					style={`--drawing: url('${page.drawing.src}')`}
 					aria-hidden="true"
 				>
-					<img src={page.drawing.src} alt="" decoding="async" />
+					<img src={page.drawing.src} alt="" loading="lazy" decoding="async" />
 					<span class="stage__shimmer" aria-hidden="true"></span>
 					<span class="stage__glints" aria-hidden="true"></span>
 				</div>

@@ -411,7 +411,6 @@ body .add-to-basket__button.is-added {
 .basket__quantity {
 	display: flex;
 	align-items: center;
-	gap: 0.3rem;
 }
 
 .basket__qty {

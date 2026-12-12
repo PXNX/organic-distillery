@@ -26,7 +26,7 @@
 		</li>
 	</ul>
 	<p class="contact-card__visits">{contact.visits}</p>
-	{#if cta}<a class="btn" href="/kontakt">Nachricht schreiben</a>{/if}
+	{#if cta}<a class="mystic-btn" href="/kontakt">Nachricht schreiben</a>{/if}
 </section>
 
 <style>
@@ -87,7 +87,7 @@
 		text-underline-offset: 0.2em;
 	}
 
-	a.btn {
+	a.mystic-btn {
 		margin-top: 0.5rem;
 		text-decoration: none;
 	}

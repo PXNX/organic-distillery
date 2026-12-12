@@ -1,5 +1,9 @@
 @import 'tailwindcss/theme.css';
 @import 'tailwindcss/utilities.css';
+@plugin 'daisyui' {
+	themes: false;
+	logs: false;
+}
 @import './base.css';
 @import './motion.css';
 @import './components.css';
