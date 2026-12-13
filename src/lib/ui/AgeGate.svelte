@@ -1,4 +1,5 @@
 <script lang="ts">
+	import '../../styles/age-gate.css';
 	import { onMount } from 'svelte';
 	import * as m from '#lib/paraglide/messages.js';
 	import { attachAgeGate } from '#lib/features/age-gate.js';

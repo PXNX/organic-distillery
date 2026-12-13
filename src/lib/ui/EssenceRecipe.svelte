@@ -1,4 +1,5 @@
 <script lang="ts">
+	import '../../styles/recipe.css';
 	import DownloadButton from './DownloadButton.svelte';
 	import * as m from '#lib/paraglide/messages.js';
 	import { getLocale } from '#lib/paraglide/runtime.js';

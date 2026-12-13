@@ -1,4 +1,5 @@
 <script lang="ts">
+	import '../../styles/product.css';
 	import { onMount, type Snippet } from 'svelte';
 	import AddToBasket from './AddToBasket.svelte';
 	import ScratchReveal from './ScratchReveal.svelte';

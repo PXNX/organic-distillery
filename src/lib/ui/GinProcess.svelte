@@ -1,4 +1,5 @@
 <script lang="ts">
+	import '../../styles/process.css';
 	interface Step {
 		number: string;
 		key: 'botanicals' | 'maceration' | 'distillation' | 'bottling';

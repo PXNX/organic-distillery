@@ -1,4 +1,5 @@
 <script lang="ts">
+	import '../../styles/gin-botanicals.css';
 	type Note = 'Kopf' | 'Herz' | 'Basis';
 	type Icon =
 		| 'juniper'

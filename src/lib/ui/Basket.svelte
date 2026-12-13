@@ -1,4 +1,5 @@
 <script lang="ts">
+	import '../../styles/basket.css';
 	import { flip } from 'svelte/animate';
 	import { fade, fly } from 'svelte/transition';
 	import * as m from '#lib/paraglide/messages.js';

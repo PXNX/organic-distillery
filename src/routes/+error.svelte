@@ -1,4 +1,5 @@
 <script lang="ts">
+	import '../styles/error.css';
 	import { page } from '$app/state';
 
 	const suggestions = [

@@ -1,4 +1,5 @@
 <script lang="ts">
+	import '../../styles/flavor-wheel.css';
 	import { goto } from '$app/navigation';
 	import { essences } from '#lib/content/products.js';
 	import { catalog, essencePath } from '#lib/content/catalog.js';
