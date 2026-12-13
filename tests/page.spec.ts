@@ -48,8 +48,8 @@ describe('pages and components', () => {
 		expect(body).toContain('Farbschema wechseln');
 		expect(body).toContain('/datenschutz');
 		expect(body).toContain('Kein Hofladen');
-		expect(body).toContain('/icons/seal-bio.svg');
-		expect(body).toContain('/icons/seal-demeter.svg');
+		expect(body).not.toContain('/icons/seal-bio.svg');
+		expect(body).not.toContain('/icons/seal-demeter.svg');
 	});
 
 	it('explains the gin-making process in four steps', () => {
@@ -83,6 +83,8 @@ describe('pages and components', () => {
 		expect(body).toContain('Ginn_500ml.webp');
 		expect(body.indexOf('gin-botanicals')).toBeGreaterThan(0);
 		expect(body.indexOf('gin-botanicals')).toBeLessThan(body.indexOf('Der zweite Gin'));
+		expect(body).toContain('/icons/seal-bio.svg');
+		expect(body).toContain('/icons/seal-demeter.svg');
 		expect(head).toContain('<title>Ginn');
 	});
 
@@ -96,6 +98,8 @@ describe('pages and components', () => {
 		expect(body).toContain('Passt zu');
 		expect(body).toContain('In den Warenkorb');
 		expect(body).toContain('/essenzen/koriander-geist');
+		expect(body).toContain('/icons/seal-bio.svg');
+		expect(body).toContain('/icons/seal-demeter.svg');
 	});
 
 	it('renders PDFs on Bezug and Über uns as standard download buttons', () => {

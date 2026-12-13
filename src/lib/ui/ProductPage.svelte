@@ -157,6 +157,26 @@
 				<li><span aria-hidden="true">◇</span> {m.product_promise_handmade()}</li>
 				<li><span aria-hidden="true">◇</span> {m.product_promise_region()}</li>
 			</ul>
+
+			<div
+				class="product__seals mt-5 flex flex-wrap items-center gap-5"
+				aria-label="Zertifizierungen"
+			>
+				<img
+					src="/icons/seal-bio.svg"
+					alt="Bio-Siegel – biologisch zertifiziert"
+					class="h-14 w-auto"
+					loading="lazy"
+					decoding="async"
+				/>
+				<img
+					src="/icons/seal-demeter.svg"
+					alt="Demeter – biodynamisch zertifiziert"
+					class="h-14 w-auto"
+					loading="lazy"
+					decoding="async"
+				/>
+			</div>
 		</div>
 	</section>
 
