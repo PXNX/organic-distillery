@@ -262,12 +262,4 @@
 			</li>
 		{/each}
 	</ol>
-
-	<div class="gin-process__note">
-		<span aria-hidden="true">◇</span>
-		<p>
-			<strong>Ginn für Gaumenmenschen · Ginnie für Nasenmenschen.</strong> Beide entfalten ihre volle
-			Komplexität pur, bei Zimmertemperatur und in kleinen Schlucken.
-		</p>
-	</div>
 </section>

@@ -338,35 +338,6 @@
 	color: var(--muted);
 }
 
-.gin-process__note {
-	display: flex;
-	align-items: center;
-	justify-content: center;
-	gap: 0.75rem;
-	max-width: 46rem;
-	margin: 2.5rem auto 0;
-	padding: 1.25rem 1.5rem;
-	background: var(--mystic-ink);
-	color: var(--mystic-parchment);
-	border: 1px solid var(--mystic-gold);
-}
-
-.gin-process__note span {
-	color: var(--mystic-gold);
-	font-size: 1.25rem;
-}
-
-.gin-process__note p {
-	margin: 0;
-	text-align: left;
-	line-height: 1.6;
-	color: var(--mystic-parchment);
-}
-
-.gin-process__note strong {
-	color: var(--mystic-gold);
-}
-
 @keyframes still-flame {
 	from {
 		transform: scaleY(0.85) skewX(-3deg);
