@@ -1,5 +1,6 @@
-/** @type {import("prettier").Config} */
-const config = {
+import type { Config } from 'prettier';
+
+const config: Config & { tailwindStylesheet?: string } = {
 	useTabs: true,
 	singleQuote: true,
 	trailingComma: 'none',

@@ -21,7 +21,7 @@
 		basket.restore();
 		initTelemetry();
 		if (!dev && 'serviceWorker' in navigator) {
-			navigator.serviceWorker.register('/sw.js').catch(() => {});
+			navigator.serviceWorker.register('/service-worker.js').catch(() => {});
 		}
 	});
 
