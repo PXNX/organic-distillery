@@ -50,15 +50,25 @@
 	}
 
 	.gin-card__stage {
+		position: relative;
 		display: grid;
 		place-items: center;
 		height: 13rem;
 		background: radial-gradient(circle at 50% 55%, rgb(201 168 106 / 22%), transparent 65%);
 	}
 
+	/*
+	 * Absolute positioning makes the percentage size resolve against the fixed
+	 * stage height; as a normal grid item the browser fell back to the image's
+	 * intrinsic height and the bottle hung out of the card. `contain` keeps the
+	 * whole bottle visible and inside the border.
+	 */
 	.gin-card__stage img {
+		position: absolute;
+		inset: 0;
+		width: 100%;
 		height: 100%;
-		width: auto;
+		object-fit: contain;
 		transition: transform 0.5s cubic-bezier(0.2, 0.9, 0.25, 1.2);
 	}
 
