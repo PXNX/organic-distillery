@@ -106,5 +106,11 @@
 	"mock_checkout_reference": "Referenz",
 	"mock_checkout_total": "Gesamt",
 	"mock_checkout_copy": "Bestätigung kopieren",
-	"mock_checkout_copied": "Kopiert"
+	"mock_checkout_copied": "Kopiert",
+	"retailer_map_show": "Karte anzeigen",
+	"retailer_map_hide": "Karte schließen",
+	"retailer_map_loading": "Karte wird geladen …",
+	"retailer_map_error": "Die Karte konnte nicht geladen werden – die Liste bleibt verfügbar.",
+	"retailer_map_title": "Händler auf der Karte",
+	"retailer_map_count": "{count} Standorte"
 }

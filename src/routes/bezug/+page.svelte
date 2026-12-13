@@ -5,12 +5,14 @@
 	import IconMapPin from '~icons/lucide/map-pin';
 	import DownloadButton from '#lib/ui/DownloadButton.svelte';
 	import PageHead from '#lib/ui/PageHead.svelte';
+	import RetailerMap from '#lib/ui/RetailerMap.svelte';
 	import RetailerMapCredit from '#lib/ui/RetailerMapCredit.svelte';
 	import RetailerMapLink from '#lib/ui/RetailerMapLink.svelte';
 	import Teaser from '#lib/ui/blocks/Teaser.svelte';
 	import * as m from '#lib/paraglide/messages.js';
 	import { openBasket } from '#lib/features/basket.svelte.js';
 	import {
+		allRetailerHits,
 		findRetailers,
 		retailerCities,
 		retailersNear,
@@ -27,6 +29,9 @@
 
 	const filtered = $derived(query.trim() ? findRetailers(query) : nearby);
 	const isFiltered = $derived(query.trim().length > 0 || nearby !== null);
+	const mapRetailers = $derived(
+		filtered ? filtered.map((hit) => hit.retailer) : allRetailerHits.map((hit) => hit.retailer)
+	);
 
 	function reset() {
 		query = '';
@@ -177,6 +182,8 @@
 		{/if}
 		<RetailerMapCredit />
 	</section>
+
+	<RetailerMap retailers={mapRetailers} />
 
 	<div class="buy__download">
 		<DownloadButton

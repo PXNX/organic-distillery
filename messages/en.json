@@ -106,5 +106,11 @@
 	"mock_checkout_reference": "Reference",
 	"mock_checkout_total": "Total",
 	"mock_checkout_copy": "Copy confirmation",
-	"mock_checkout_copied": "Copied"
+	"mock_checkout_copied": "Copied",
+	"retailer_map_show": "Show map",
+	"retailer_map_hide": "Close map",
+	"retailer_map_loading": "Loading map …",
+	"retailer_map_error": "The map could not be loaded – the list is still available.",
+	"retailer_map_title": "Stockists on the map",
+	"retailer_map_count": "{count} locations"
 }
