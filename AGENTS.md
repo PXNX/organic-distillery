@@ -49,8 +49,9 @@ committed normally.
 
 ## Formatting and linting
 
-Use `bun fmt` to format and `bun lint` to lint; don't call prettier, eslint or other tools directly.
-On memory-constrained machines run them as `bun --smol fmt` and `bun --smol lint`.
+Use `bun fmt` to format and `bun lint` to lint; this project uses Bun's built-in tools instead of
+Prettier or ESLint. Their options live in `bunfig.toml`, not in separate config files. On
+memory-constrained machines run them as `bun --smol fmt` and `bun --smol lint`.
 
 ## SvelteKit notes (Kit 3)
 

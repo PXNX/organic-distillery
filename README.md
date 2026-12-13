@@ -21,7 +21,7 @@ Root-relative links mean the site works on the apex and any subdomain, for examp
 | `bun run dev` / `bun run preview` | Development / production preview server                           |
 | `bun run build`                   | Prerender every page into `build/` via `adapter-static`           |
 | `bun run check`                   | `svelte-kit sync`, Paraglide compile and `svelte-check`           |
-| `bun run lint`                    | `bun lint` (ESLint plus Svelte rules)                             |
+| `bun run lint`                    | `bun lint` (Bun's built-in linter)                                |
 | `bun run format`                  | `bun fmt`                                                         |
 | `bun run test`                    | Vitest unit and component tests (node + happy-dom)                |
 | `bun run ci`                      | All of the above, in order                                        |
@@ -74,7 +74,7 @@ Import the repository into Vercel. [vercel.json](vercel.json) installs with `bun
 
 ## Recreating the scaffold
 
-This project started from the following `sv` configuration:
+This project started from the following `sv` configuration (the ESLint and Prettier setup was later replaced by Bun's built-in `lint` and `fmt`):
 
 ```sh
 bun x sv@0.17.0 create --template minimal --types ts --add prettier eslint vitest="usages:unit" tailwindcss="plugins:none" paraglide="languageTags:de,en+demo:no" sveltekit-adapter="adapter:static" --no-download-check --install bun .

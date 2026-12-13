@@ -145,7 +145,7 @@
 		<h2 id="retailer-map-title" class="ornate m-0">{m.retailer_map_title()}</h2>
 		<button
 			type="button"
-			class="btn gap-2 btn-outline btn-sm"
+			class="btn btn-outline btn-sm gap-2"
 			aria-expanded={open}
 			aria-controls="retailer-map"
 			onclick={toggle}
@@ -157,7 +157,7 @@
 
 	{#if open}
 		<div
-			class="relative mt-4 overflow-hidden rounded-box border border-base-300 bg-base-200"
+			class="rounded-box border-base-300 bg-base-200 relative mt-4 overflow-hidden border"
 			aria-busy={loading}
 		>
 			<div
@@ -170,13 +170,13 @@
 				bind:this={host}
 			></div>
 			{#if loading}
-				<div class="absolute inset-0 grid place-items-center bg-base-100/70">
+				<div class="bg-base-100/70 absolute inset-0 grid place-items-center">
 					<span class="loading loading-lg loading-spinner" aria-hidden="true"></span>
 					<span class="sr-only">{m.retailer_map_loading()}</span>
 				</div>
 			{/if}
 			{#if failed}
-				<p class="absolute inset-x-4 bottom-4 z-10 m-0 alert alert-error">
+				<p class="alert alert-error absolute inset-x-4 bottom-4 z-10 m-0">
 					{m.retailer_map_error()}
 				</p>
 			{/if}

@@ -75,7 +75,7 @@
 					<span><strong>{m.mock_checkout_total()}:</strong> {placed.totalLabel}</span>
 				</div>
 				<pre
-					class="mock-receipt m-0 overflow-auto rounded-box bg-base-200 p-4 text-xs whitespace-pre-wrap">{placed.receipt}</pre>
+					class="mock-receipt rounded-box bg-base-200 m-0 overflow-auto p-4 text-xs whitespace-pre-wrap">{placed.receipt}</pre>
 				<div class="modal-action mt-0">
 					<button type="button" class="btn" onclick={copyReceipt}>
 						{copied ? m.mock_checkout_copied() : m.mock_checkout_copy()}
@@ -96,7 +96,7 @@
 							autocomplete="name"
 							aria-invalid={errors.name ? 'true' : undefined}
 						/>
-						{#if errors.name}<span class="text-sm text-error">{errors.name}</span>{/if}
+						{#if errors.name}<span class="text-error text-sm">{errors.name}</span>{/if}
 					</label>
 					<label class="fieldset">
 						<span class="label">{m.mock_checkout_email()}</span>
@@ -107,7 +107,7 @@
 							autocomplete="email"
 							aria-invalid={errors.email ? 'true' : undefined}
 						/>
-						{#if errors.email}<span class="text-sm text-error">{errors.email}</span>{/if}
+						{#if errors.email}<span class="text-error text-sm">{errors.email}</span>{/if}
 					</label>
 				</div>
 
@@ -119,7 +119,7 @@
 				</label>
 
 				{#if Object.keys(errors).length > 0}
-					<p class="m-0 text-sm text-error" role="alert">{m.mock_checkout_error()}</p>
+					<p class="text-error m-0 text-sm" role="alert">{m.mock_checkout_error()}</p>
 				{/if}
 
 				<div class="modal-action mt-0">

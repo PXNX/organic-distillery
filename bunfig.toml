@@ -1,0 +1,7 @@
+[fmt]
+printWidth = 100
+useTabs = true
+singleQuote = true
+trailingComma = "none"
+sortTailwindcss = true
+svelte = true

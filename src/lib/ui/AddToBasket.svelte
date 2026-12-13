@@ -30,7 +30,7 @@
 			<label>
 				<span>{m.shop_size()}</span>
 				<select
-					class="select-bordered select min-w-28 select-sm"
+					class="select-bordered select select-sm min-w-28"
 					value={variantId}
 					onchange={(event) => (selected = event.currentTarget.value)}
 				>
@@ -43,7 +43,7 @@
 		<label>
 			<span>{m.shop_quantity()}</span>
 			<input
-				class="input-bordered input w-20 input-sm"
+				class="input-bordered input input-sm w-20"
 				type="number"
 				min="1"
 				max="99"

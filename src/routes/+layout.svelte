@@ -94,7 +94,7 @@
 
 	{#if shopMockMode}
 		<div
-			class="shop-mock-banner fixed inset-x-0 bottom-0 z-[4300] alert justify-center rounded-none border-x-0 border-b-0 py-2 text-sm alert-warning"
+			class="shop-mock-banner alert alert-warning fixed inset-x-0 bottom-0 z-[4300] justify-center rounded-none border-x-0 border-b-0 py-2 text-sm"
 			role="status"
 		>
 			Shop-Mock-Modus aktiv – Bestellungen werden nicht versendet.

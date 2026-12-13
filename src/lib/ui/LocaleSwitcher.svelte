@@ -19,12 +19,12 @@
 </script>
 
 <details class="dropdown dropdown-top" bind:this={menu}>
-	<summary class="btn gap-1 btn-ghost btn-sm" aria-label={m.locale_label()}>
+	<summary class="btn btn-ghost btn-sm gap-1" aria-label={m.locale_label()}>
 		<span lang={current}>{current.toUpperCase()}</span>
 		<IconChevronDown aria-hidden="true" />
 	</summary>
 	<ul
-		class="dropdown-content menu z-50 w-40 rounded-box border border-base-300 bg-base-100 p-2 shadow-lg"
+		class="dropdown-content menu rounded-box border-base-300 bg-base-100 z-50 w-40 border p-2 shadow-lg"
 	>
 		{#each locales as locale (locale)}
 			<li>
