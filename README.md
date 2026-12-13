@@ -1,6 +1,6 @@
 # organic-distillery
 
-The website of [organic-distillery.com](https://www.organic-distillery.com/), rebuilt with SvelteKit 3, Svelte 5, TypeScript 6, Tailwind 4, daisyUI 5, unplugin-icons, Vitest and Bun.
+The website of [organic-distillery.com](https://www.organic-distillery.com/), rebuilt with SvelteKit 3, Svelte 5, TypeScript 6, Tailwind 4, daisyUI 5, MapLibre, unplugin-icons, Vitest and Bun.
 
 The original German content lives in typed TypeScript modules and is rendered by Svelte components – no WordPress markup, theme CSS or jQuery is left. The look is an ornate ink/parchment/gold theme inspired by the engraved gin labels and botanical drawings, with a shop basket, working forms, a PWA install hint, automatic light/dark mode and a visual explanation of how the gin is made.
 
@@ -59,6 +59,8 @@ tests/                   unit and content-integrity tests
 - **PWA**: manifest, icons, minimal service worker and an install hint using `beforeinstallprompt`.
 - **Theme**: follows `prefers-color-scheme` with a footer toggle; ornate light/dark palettes, subtle animations and full `prefers-reduced-motion` support.
 - **Navigation**: on desktop the header becomes a sticky left rail with the full menu and language switcher, freeing the whole page height; on smaller screens it collapses into the classic top bar with an expandable menu.
+- **Stockist map**: the Bezug page can show the (filtered) retailers on a MapLibre map with OpenFreeMap tiles. The map and its stylesheet are only downloaded after a click, so the list stays fast and usable without it.
+- **Performance**: fonts are preloaded, code is preloaded on hover instead of eagerly, page-specific CSS is code-split per route, below-fold sections use `content-visibility`, and heavy widgets (MapLibre, Cally) load on demand.
 - **Telemetry**: cookieless Vercel Analytics page views plus typed custom events (recipe downloads, form submissions, theme changes, PWA install outcomes). Disabled in development; a disclosure is shown on the Datenschutz page.
 - **Error pages**: a themed `+error.svelte` renders 404s and 500s without the site shell; `adapter-static` emits a `404.html` fallback so it also appears on static hosting.
 
