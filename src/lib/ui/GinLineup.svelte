@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { formatEuro, GIN_VARIANTS } from '#lib/features/basket.js';
+	import { GIN_VARIANTS } from '#lib/features/basket.js';
 	import { ginPath } from '#lib/content/catalog.js';
 	import { gins } from '#lib/content/products.js';
 
@@ -18,7 +18,7 @@
 				<small>Organic unfiltered Dry Gin · {gin.abv} % Vol.</small>
 				<span class="gin-card__sizes">
 					{#each GIN_VARIANTS as variant (variant.id)}
-						<span>{variant.label} · {formatEuro(variant.price)}</span>
+						<span>{variant.label}</span>
 					{/each}
 				</span>
 			</span>
@@ -40,6 +40,7 @@
 		align-items: center;
 		gap: 1.5rem;
 		padding: 1.5rem;
+		overflow: hidden;
 		border: 1px solid var(--mystic-gold);
 		background: var(--plate-bg);
 		transition: box-shadow 0.3s ease;
@@ -58,17 +59,15 @@
 	}
 
 	/*
-	 * Absolute positioning makes the percentage size resolve against the fixed
-	 * stage height; as a normal grid item the browser fell back to the image's
-	 * intrinsic height and the bottle hung out of the card. `contain` keeps the
-	 * whole bottle visible and inside the border.
+	 * The bottle stays at its full, generous size and is deliberately cropped by
+	 * the card's bottom edge instead of being shrunk to fit the stage.
 	 */
 	.gin-card__stage img {
 		position: absolute;
-		inset: 0;
+		inset: 0 0 auto;
 		width: 100%;
-		height: 100%;
-		object-fit: contain;
+		height: auto;
+		max-width: none;
 		transition: transform 0.5s cubic-bezier(0.2, 0.9, 0.25, 1.2);
 	}
 

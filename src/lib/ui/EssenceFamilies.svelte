@@ -1,6 +1,5 @@
 <script lang="ts">
 	import { basket } from '#lib/features/basket.svelte.js';
-	import { formatEuro } from '#lib/features/basket.js';
 	import { flavorFamilies } from '#lib/features/flavor-wheel.js';
 	import { trackEvent } from '#lib/features/telemetry.js';
 	import { catalog } from '#lib/content/catalog.js';
@@ -55,7 +54,6 @@
 								onclick={() => add(essence.path)}
 								aria-label={`${entry.product.name} in den Warenkorb`}
 							>
-								<span>{formatEuro(entry.product.variants[0]?.price ?? 0)}</span>
 								<span aria-hidden="true">{justAdded === essence.path ? '✓' : '+'}</span>
 							</button>
 						{/if}
