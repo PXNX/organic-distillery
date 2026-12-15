@@ -1,4 +1,5 @@
 <script lang="ts">
+	import * as m from '#lib/paraglide/messages.js';
 	import { basket, basketUi, openBasket } from '#lib/features/basket.svelte.js';
 
 	let celebrating = $state(false);
@@ -30,7 +31,7 @@
 {#if toast}
 	<div class="shop-toast" role="status">
 		<span aria-hidden="true">✓</span>
-		<span><strong>{toast}</strong> liegt im Warenkorb</span>
+		<span><strong>{toast}</strong> {m.basket_in_cart()}</span>
 	</div>
 {/if}
 
@@ -39,7 +40,7 @@
 	class="shop-button"
 	class:is-celebrating={celebrating}
 	onclick={toggle}
-	aria-label={basket.count > 0 ? `Warenkorb öffnen, ${basket.count} Artikel` : 'Shop öffnen'}
+	aria-label={basket.count > 0 ? m.basket_open_items({ count: basket.count }) : m.shop_open()}
 	aria-expanded={basketUi.open}
 >
 	<span class="shop-button__icon" aria-hidden="true">◇</span>

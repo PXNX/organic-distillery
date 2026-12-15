@@ -1,12 +1,14 @@
+import * as m from '#lib/paraglide/messages.js';
+
 export const NEWSLETTER_STORAGE_KEY = 'organic-distillery:newsletter-email';
 
 const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
-/** Returns a German error message, or null when the address is usable. */
+/** Returns a localized error message, or null when the address is usable. */
 export function validateNewsletterEmail(email: string): string | null {
 	const value = email.trim();
-	if (!value) return 'Bitte geben Sie Ihre E-Mail-Adresse ein.';
-	if (!emailPattern.test(value)) return 'Bitte geben Sie eine gültige E-Mail-Adresse ein.';
+	if (!value) return m.email_required();
+	if (!emailPattern.test(value)) return m.email_invalid();
 	return null;
 }
 

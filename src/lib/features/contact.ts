@@ -1,3 +1,5 @@
+import * as m from '#lib/paraglide/messages.js';
+
 export interface ContactValues {
 	name: string;
 	place: string;
@@ -12,12 +14,12 @@ const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 /** Validates the contact form without relying on a server round-trip. */
 export function validateContact(values: ContactValues): ContactErrors {
 	const errors: ContactErrors = {};
-	if (!values.name.trim()) errors.name = 'Bitte geben Sie Ihren Namen ein.';
-	if (!values.email.trim()) errors.email = 'Bitte geben Sie Ihre E-Mail-Adresse ein.';
+	if (!values.name.trim()) errors.name = m.contact_name_required();
+	if (!values.email.trim()) errors.email = m.email_required();
 	else if (!emailPattern.test(values.email.trim())) {
-		errors.email = 'Bitte geben Sie eine gültige E-Mail-Adresse ein.';
+		errors.email = m.email_invalid();
 	}
-	if (!values.message.trim()) errors.message = 'Bitte geben Sie Ihre Nachricht ein.';
+	if (!values.message.trim()) errors.message = m.contact_message_required();
 	return errors;
 }
 

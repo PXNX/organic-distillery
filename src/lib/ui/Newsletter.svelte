@@ -1,5 +1,6 @@
 <script lang="ts">
 	import { onMount } from 'svelte';
+	import * as m from '#lib/paraglide/messages.js';
 	import {
 		NEWSLETTER_STORAGE_KEY,
 		buildNewsletterMailto,
@@ -39,28 +40,28 @@
 
 <section class="newsletter" aria-labelledby="newsletter-title">
 	<span class="newsletter__ornament" aria-hidden="true">◇</span>
-	<h2 id="newsletter-title">Neuigkeiten aus der Brennerei</h2>
-	<p>Erfahren Sie von neuen Destillaten, Essenzen und Verkostungen.</p>
+	<h2 id="newsletter-title">{m.newsletter_title()}</h2>
+	<p>{m.newsletter_text()}</p>
 
 	{#if registered}
 		<p class="newsletter__confirmation" role="status">
-			Vielen Dank! Ihre Anmeldung ist vorbereitet. Bitte senden Sie sie noch ab:
-			<a class="mystic-btn" href={mailto}>Anmeldung per E-Mail senden</a>
+			{m.newsletter_ready()}
+			<a class="mystic-btn" href={mailto}>{m.newsletter_send()}</a>
 		</p>
 	{:else}
 		<form class="newsletter__form" onsubmit={onSubmit} novalidate>
-			<label class="sr-only" for="newsletter-email">E-Mail-Adresse</label>
+			<label class="sr-only" for="newsletter-email">{m.newsletter_email_label()}</label>
 			<input
 				id="newsletter-email"
 				type="email"
 				name="email"
-				placeholder="IHRE E-MAIL-ADRESSE"
+				placeholder={m.newsletter_placeholder()}
 				maxlength="400"
 				bind:value={email}
 				aria-invalid={Boolean(error)}
 				aria-describedby={error ? 'newsletter-error' : undefined}
 			/>
-			<button class="mystic-btn" type="submit">Anmelden</button>
+			<button class="mystic-btn" type="submit">{m.newsletter_submit()}</button>
 		</form>
 		{#if error}<span class="newsletter__error" id="newsletter-error">{error}</span>{/if}
 	{/if}

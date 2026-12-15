@@ -1,4 +1,5 @@
 <script lang="ts">
+	import * as m from '#lib/paraglide/messages.js';
 	import {
 		buildContactMailto,
 		formatContactMessage,
@@ -39,12 +40,12 @@
 	<div class="contact-form__row">
 		<div class="contact-form__cell">
 			<label class="contact-form__field">
-				<span class="contact-form__label">Name *</span>
+				<span class="contact-form__label">{m.contact_name()} *</span>
 				<input
 					type="text"
 					name="your-name"
 					autocomplete="name"
-					placeholder="Ihr Name"
+					placeholder={m.contact_name_placeholder()}
 					maxlength="400"
 					bind:value={values.name}
 					aria-invalid={Boolean(errors.name)}
@@ -56,12 +57,12 @@
 		</div>
 
 		<label class="contact-form__field">
-			<span class="contact-form__label">Ort</span>
+			<span class="contact-form__label">{m.contact_place()}</span>
 			<input
 				type="text"
 				name="place"
 				autocomplete="address-level2"
-				placeholder="Ihr Ort"
+				placeholder={m.contact_place_placeholder()}
 				maxlength="400"
 				bind:value={values.place}
 			/>
@@ -69,13 +70,13 @@
 	</div>
 
 	<label class="contact-form__field">
-		<span class="contact-form__label">E-Mail *</span>
+		<span class="contact-form__label">{m.contact_email()} *</span>
 		<input
 			type="email"
 			name="email"
 			autocomplete="email"
 			inputmode="email"
-			placeholder="name@beispiel.de"
+			placeholder={m.contact_email_placeholder()}
 			maxlength="400"
 			bind:value={values.email}
 			aria-invalid={Boolean(errors.email)}
@@ -86,33 +87,33 @@
 		>{/if}
 
 	<label class="contact-form__field">
-		<span class="contact-form__label">Nachricht *</span>
+		<span class="contact-form__label">{m.contact_message()} *</span>
 		<textarea
 			name="message"
 			rows="12"
 			maxlength={MAX_MESSAGE_LENGTH}
-			placeholder="Erzählen Sie uns, was Sie bewegt …"
+			placeholder={m.contact_message_placeholder()}
 			bind:value={values.message}
 			aria-invalid={Boolean(errors.message)}
 			aria-describedby={errors.message ? 'contact-message-error' : 'contact-message-count'}
 		></textarea>
 		<span class="contact-form__count" id="contact-message-count">
-			{values.message.length} / {MAX_MESSAGE_LENGTH} Zeichen
+			{m.contact_counter({ count: values.message.length, max: MAX_MESSAGE_LENGTH })}
 		</span>
 	</label>
 	{#if errors.message}<span class="contact-form__error" id="contact-message-error"
 			>{errors.message}</span
 		>{/if}
 
-	<button class="mystic-btn contact-form__submit" type="submit">Nachricht vorbereiten</button>
+	<button class="mystic-btn contact-form__submit" type="submit">{m.contact_submit()}</button>
 </form>
 
 {#if submitted}
 	<div class="contact-form__success" role="status">
-		<p>Ihre Nachricht ist vorbereitet. Bitte senden Sie sie mit Ihrem E-Mail-Programm ab.</p>
-		<a class="mystic-btn" href={mailto}>E-Mail öffnen</a>
+		<p>{m.contact_ready()}</p>
+		<a class="mystic-btn" href={mailto}>{m.contact_open_mail()}</a>
 		<button type="button" class="mystic-btn" onclick={copyMessage}>
-			{copied ? 'Kopiert' : 'Nachricht kopieren'}
+			{copied ? m.contact_copied() : m.contact_copy()}
 		</button>
 	</div>
 {/if}

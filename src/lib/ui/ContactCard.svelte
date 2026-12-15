@@ -2,6 +2,7 @@
 	import IconMail from '~icons/lucide/mail';
 	import IconPhone from '~icons/lucide/phone';
 	import IconPin from '~icons/lucide/map-pin';
+	import * as m from '#lib/paraglide/messages.js';
 	import { contact } from '#lib/content/site.js';
 
 	let { level = 2, cta = false }: { level?: 1 | 2; cta?: boolean } = $props();
@@ -9,7 +10,9 @@
 
 <section class="contact-card lattice">
 	<img class="contact-card__logo" src="/icons/brand-mark.svg" alt="" width="88" height="88" />
-	<svelte:element this={level === 1 ? 'h1' : 'h2'} class="ornate">Kontakt</svelte:element>
+	<svelte:element this={level === 1 ? 'h1' : 'h2'} class="ornate"
+		>{m.contact_title()}</svelte:element
+	>
 	<p class="contact-card__company">{contact.company}</p>
 	<ul>
 		<li>
@@ -26,7 +29,7 @@
 		</li>
 	</ul>
 	<p class="contact-card__visits">{contact.visits}</p>
-	{#if cta}<a class="mystic-btn" href="/kontakt">Nachricht schreiben</a>{/if}
+	{#if cta}<a class="mystic-btn" href="/kontakt">{m.contact_cta()}</a>{/if}
 </section>
 
 <style>

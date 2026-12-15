@@ -1,8 +1,11 @@
 <script lang="ts">
 	import '../../styles/flavor-wheel.css';
+	import * as m from '#lib/paraglide/messages.js';
+	import { getLocale } from '#lib/paraglide/runtime.js';
 	import { goto } from '$app/navigation';
 	import { essences } from '#lib/content/products.js';
 	import { catalog, essencePath } from '#lib/content/catalog.js';
+	import { englishFamilyName } from '#lib/content/en.js';
 	import {
 		aromaCompass,
 		familyForPath,
@@ -13,6 +16,7 @@
 	let { highlight }: { highlight?: string | undefined } = $props();
 
 	const compass = aromaCompass(600);
+	const familyLabel = (name: string) => (getLocale() === 'en' ? englishFamilyName(name) : name);
 	const drawingFor = (path: string) => {
 		const essence = essences.find((entry) => essencePath(entry) === path);
 		return essence ? { src: essence.drawing } : undefined;
@@ -50,14 +54,14 @@
 	}
 </script>
 
-<section class="aroma-compass" aria-label="Aromarad: fünf Aroma-Familien, zehn Essenzen">
+<section class="aroma-compass" aria-label={m.wheel_label()}>
 	<div class="aroma-compass__stage">
 		<div class="aroma-compass__wheel">
 			<div class="aroma-compass__sheen" aria-hidden="true"></div>
 			<svg
 				viewBox={`0 0 ${compass.size} ${compass.size}`}
 				role="group"
-				aria-label="Aromarad der Organic Distillery Essenzen"
+				aria-label={m.wheel_svg_label()}
 				onpointerdown={(event) => (lastPointer = event.pointerType)}
 			>
 				<defs>
@@ -76,7 +80,7 @@
 						role="button"
 						tabindex="0"
 						aria-pressed={family === arc.family.name}
-						aria-label={`${arc.family.name} filtern`}
+						aria-label={m.wheel_filter({ family: familyLabel(arc.family.name) })}
 						onclick={() => toggleFamily(arc.family.name)}
 						onkeydown={(event) => {
 							if (event.key !== 'Enter' && event.key !== ' ') return;
@@ -87,7 +91,7 @@
 						<path d={arc.path} style={`fill: ${arc.family.color}`} />
 						<text>
 							<textPath href={`#compass-family-${index}`} startOffset="50%" text-anchor="middle"
-								>{arc.family.name}</textPath
+								>{familyLabel(arc.family.name)}</textPath
 							>
 						</text>
 					</g>
@@ -145,14 +149,14 @@
 								<span class="compass-card__family">{activeFamily.name}</span>
 								<strong>{activeEssence.name}</strong>
 								<span class="compass-card__pairs">{activeEssence.pairings.join(' · ')}</span>
-								<a href={activeEssence.path}>Zur Essenz →</a>
+								<a href={activeEssence.path}>{m.wheel_to_essence()}</a>
 							</div>
 						</div>
 					{/key}
 				{:else}
 					<div class="compass-card compass-card--idle">
 						<span class="compass-card__glyph" aria-hidden="true">◇</span>
-						<strong>Wählen Sie ein Aroma</strong>
+						<strong>{m.wheel_choose()}</strong>
 					</div>
 				{/if}
 			</div>

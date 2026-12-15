@@ -1,5 +1,6 @@
 <script lang="ts">
 	import { onMount } from 'svelte';
+	import * as m from '#lib/paraglide/messages.js';
 	import { INSTALL_DISMISSAL_KEY, shouldShowInstallHint } from '#lib/features/pwa.js';
 	import { trackEvent } from '#lib/features/telemetry.js';
 
@@ -59,13 +60,15 @@
 {#if visible && !dismissed}
 	<div class="install-hint" class:install-hint--raised={raised} role="status">
 		<span class="install-hint__ornament" aria-hidden="true">◇</span>
-		<span class="install-hint__text">Organic Distillery installieren</span>
-		<button type="button" class="install-hint__button" onclick={install}>Installieren</button>
+		<span class="install-hint__text">{m.install_title()}</span>
+		<button type="button" class="install-hint__button" onclick={install}
+			>{m.install_action()}</button
+		>
 		<button
 			type="button"
 			class="install-hint__close"
 			onclick={dismiss}
-			aria-label="Hinweis schließen"
+			aria-label={m.install_close()}
 		>
 			×
 		</button>

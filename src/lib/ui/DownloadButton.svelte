@@ -1,4 +1,5 @@
 <script lang="ts">
+	import * as m from '#lib/paraglide/messages.js';
 	import { trackEvent } from '#lib/features/telemetry.js';
 
 	interface Props {
@@ -11,7 +12,8 @@
 		track?: string;
 	}
 
-	let { href, title, meta = 'PDF · Herunterladen', compact = false, track }: Props = $props();
+	let { href, title, meta, compact = false, track }: Props = $props();
+	const metaText = $derived(meta ?? m.download_meta());
 </script>
 
 <a
@@ -19,7 +21,7 @@
 	class:download-button--compact={compact}
 	{href}
 	download
-	aria-label={`${title} – ${meta}`}
+	aria-label={`${title} – ${metaText}`}
 	onclick={() => trackEvent('recipe_download', { essence: track ?? title, file: href })}
 >
 	<span class="download-button__icon" aria-hidden="true">
@@ -31,7 +33,7 @@
 	</span>
 	<span class="download-button__text">
 		<span class="download-button__title">{title}</span>
-		<span class="download-button__meta">{meta}</span>
+		<span class="download-button__meta">{metaText}</span>
 	</span>
 	<span class="download-button__arrow" aria-hidden="true">
 		<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6">
