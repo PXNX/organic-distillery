@@ -20,6 +20,8 @@
 
 <PageHead description="Biologische Gins und Essenzen aus der kleinen Brennerei am Bodensee." />
 
+<h1 class="visually-hidden">Organic Distillery – Biologische Gins und Essenzen vom Bodensee</h1>
+
 {#if intro}<Feature image={intro.image} first />{/if}
 {#each rest as feature (feature.image)}
 	<Feature title={feature.title} text={feature.text} image={feature.image} link={feature.link} />

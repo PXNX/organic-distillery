@@ -233,6 +233,7 @@
 	.buy__search-field {
 		display: flex;
 		flex: 1 1 18rem;
+		min-width: 0;
 		align-items: center;
 		gap: 0.6rem;
 		height: 2.9rem;

@@ -1,58 +1,58 @@
 {
-  "name": "organic-distillery",
-  "private": true,
-  "version": "0.0.1",
-  "type": "module",
-  "packageManager": "bun@1.4.4",
-  "engines": {
-    "bun": ">=1.4.0"
-  },
-  "imports": {
-    "#lib/*": "./src/lib/*"
-  },
-  "scripts": {
-    "dev": "bun --smol x vite dev --host",
-    "build": "bun --smol x vite build",
-    "preview": "bun --smol x vite preview --host",
-    "prepare": "bun --smol x svelte-kit sync || echo ''",
-    "i18n:compile": "paraglide-js compile --project ./project.inlang --outdir ./src/lib/paraglide --emit-ts-declarations",
-    "icons": "bun --smol scripts/generate-icons.ts",
-    "images": "bun --smol scripts/optimize-images.ts",
-    "check": "bun --smol x svelte-kit sync && bun --smol run i18n:compile && bun --smol x svelte-check --tsconfig ./tsconfig.json",
-    "check:watch": "bun --smol x svelte-kit sync && bun --smol run i18n:compile && bun --smol x svelte-check --tsconfig ./tsconfig.json --watch",
-    "format": "bun --smol fmt",
-    "lint": "bun --smol lint --no-script",
-    "test": "bun --smol x vitest run",
-    "test:watch": "bun --smol x vitest",
-    "ci": "bun --smol fmt --check && bun --smol run lint && bun --smol run check && bun --smol run test && bun --smol run build"
-  },
-  "devDependencies": {
-    "@iconify-json/lucide": "^1.2.165",
-    "@iconify-json/simple-icons": "^1.2.106",
-    "@inlang/paraglide-js": "^3.5.1",
-    "@sveltejs/adapter-static": "^4.0.1",
-    "@sveltejs/kit": "^3.5.2",
-    "@sveltejs/vite-plugin-svelte": "^7.3.3",
-    "@tailwindcss/vite": "^4.3.5",
-    "@testing-library/svelte": "^5.4.2",
-    "@testing-library/user-event": "^14.6.15",
-    "@types/bun": "^1.4.5",
-    "@types/node": "^26.6.12",
-    "daisyui": "^5.8.3",
-    "happy-dom": "^21.0.4",
-    "sharp": "^0.35.6",
-    "svelte": "^5.60.2",
-    "svelte-check": "^4.8.0",
-    "tailwindcss": "^4.3.5",
-    "typescript": "6.0.3",
-    "unplugin-icons": "^24.0.1",
-    "vite": "^8.4.2",
-    "vitest": "^5.1.2"
-  },
-  "dependencies": {
-    "@vercel/analytics": "^2.0.1",
-    "cally": "^0.10.1",
-    "maplibre-gl": "^6.22.0",
-    "pdf-parse": "^2.4.5"
-  }
+	"name": "organic-distillery",
+	"private": true,
+	"version": "0.0.1",
+	"type": "module",
+	"packageManager": "bun@1.4.4",
+	"engines": {
+		"bun": ">=1.4.0"
+	},
+	"imports": {
+		"#lib/*": "./src/lib/*"
+	},
+	"scripts": {
+		"dev": "bun --smol x vite dev --host",
+		"build": "bun --smol x vite build",
+		"preview": "bun --smol x vite preview --host",
+		"prepare": "bun --smol x svelte-kit sync || echo ''",
+		"i18n:compile": "paraglide-js compile --project ./project.inlang --outdir ./src/lib/paraglide --emit-ts-declarations",
+		"icons": "bun --smol scripts/generate-icons.ts",
+		"images": "bun --smol scripts/optimize-images.ts",
+		"check": "bun --smol x svelte-kit sync && bun --smol run i18n:compile && bun --smol x svelte-check --tsconfig ./tsconfig.json",
+		"check:watch": "bun --smol x svelte-kit sync && bun --smol run i18n:compile && bun --smol x svelte-check --tsconfig ./tsconfig.json --watch",
+		"format": "bun --smol fmt",
+		"lint": "bun --smol lint --no-script",
+		"test": "bun --smol x vitest run",
+		"test:watch": "bun --smol x vitest",
+		"ci": "bun --smol fmt --check && bun --smol run lint && bun --smol run check && bun --smol run test && bun --smol run build"
+	},
+	"devDependencies": {
+		"@iconify-json/lucide": "^1.2.165",
+		"@iconify-json/simple-icons": "^1.2.106",
+		"@inlang/paraglide-js": "^3.5.1",
+		"@sveltejs/adapter-static": "^4.0.1",
+		"@sveltejs/kit": "^3.5.2",
+		"@sveltejs/vite-plugin-svelte": "^7.3.3",
+		"@tailwindcss/vite": "^4.3.5",
+		"@testing-library/svelte": "^5.4.2",
+		"@testing-library/user-event": "^14.6.15",
+		"@types/bun": "^1.4.5",
+		"@types/node": "^26.6.12",
+		"daisyui": "^5.8.3",
+		"happy-dom": "^21.0.4",
+		"sharp": "^0.35.6",
+		"svelte": "^5.60.2",
+		"svelte-check": "^4.8.0",
+		"tailwindcss": "^4.3.5",
+		"typescript": "6.0.3",
+		"unplugin-icons": "^24.0.1",
+		"vite": "^8.4.2",
+		"vitest": "^5.1.2"
+	},
+	"dependencies": {
+		"@vercel/analytics": "^2.0.1",
+		"cally": "^0.10.1",
+		"maplibre-gl": "^6.22.0",
+		"pdf-parse": "^2.4.5"
+	}
 }

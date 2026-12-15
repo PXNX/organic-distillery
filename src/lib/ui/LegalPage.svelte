@@ -22,6 +22,11 @@
 		max-width: 46rem;
 		padding-block: clamp(2.5rem, 7vw, 4.5rem);
 		line-height: 1.75;
+		overflow-wrap: break-word;
+	}
+
+	.legal :global(a) {
+		overflow-wrap: anywhere;
 	}
 
 	h1 {

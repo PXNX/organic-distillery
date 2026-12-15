@@ -30,12 +30,20 @@
 	overflow: visible;
 }
 
-/* A slow golden glint travelling around the rim. */
+/* A slow golden glint travelling around the rim. The rotating gradient lives
+   in a clipped pseudo-element so its bounding box cannot widen the page. */
 .aroma-compass__sheen {
 	position: absolute;
 	inset: -1.5%;
 	z-index: 0;
 	border-radius: 50%;
+	overflow: hidden;
+}
+
+.aroma-compass__sheen::before {
+	content: '';
+	position: absolute;
+	inset: 0;
 	background: conic-gradient(
 		from 0deg,
 		transparent 0 78%,
@@ -237,7 +245,7 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-	.aroma-compass__sheen {
+	.aroma-compass__sheen::before {
 		animation: none;
 	}
 }
@@ -267,7 +275,7 @@
 
 .essence-family {
 	display: grid;
-	grid-template-columns: 9rem 1fr;
+	grid-template-columns: 9rem minmax(0, 1fr);
 	gap: 1.25rem;
 	align-items: start;
 	padding: 1.25rem 0;
@@ -310,6 +318,7 @@
 	position: relative;
 	display: flex;
 	align-items: stretch;
+	min-width: 0;
 	background: var(--panel-bg);
 	border: 1px solid var(--hairline);
 	transition:
@@ -416,11 +425,11 @@
 
 @media (max-width: 760px) {
 	.essence-family {
-		grid-template-columns: 1fr;
+		grid-template-columns: minmax(0, 1fr);
 		gap: 0.75rem;
 	}
 
 	.essence-family ul {
-		grid-template-columns: 1fr;
+		grid-template-columns: minmax(0, 1fr);
 	}
 }

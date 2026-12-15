@@ -1,6 +1,7 @@
 <script lang="ts">
 	import '../styles/error.css';
 	import { page } from '$app/state';
+	import { TAGLINE } from '#lib/content/site.js';
 
 	const suggestions = [
 		{ href: '/', label: 'Startseite' },
@@ -21,7 +22,7 @@
 </script>
 
 <svelte:head>
-	<title>{status} – Organic Distillery</title>
+	<title>{status} – {TAGLINE}</title>
 	<meta name="robots" content="noindex" />
 </svelte:head>
 
@@ -32,7 +33,7 @@
 		<h1>{title}</h1>
 		<p class="error-page__description">{description}</p>
 
-		<nav class="error-page__links" aria-label="Weiter zur">
+		<nav class="error-page__links" aria-label="Weiter zu diesen Seiten">
 			{#each suggestions as link (link.href)}
 				<a class="mystic-btn" href={link.href}>{link.label}</a>
 			{/each}

@@ -36,7 +36,7 @@
 
 	.gin-card {
 		display: grid;
-		grid-template-columns: 8rem 1fr;
+		grid-template-columns: 8rem minmax(0, 1fr);
 		align-items: center;
 		gap: 1.5rem;
 		padding: 1.5rem;
@@ -78,6 +78,7 @@
 	.gin-card__text {
 		display: grid;
 		gap: 0.3rem;
+		min-width: 0;
 	}
 
 	.gin-card__text .eyebrow {
@@ -105,5 +106,11 @@
 		padding: 0.2rem 0.6rem;
 		border: 1px solid var(--hairline);
 		font-size: 0.8rem;
+	}
+
+	@media (max-width: 380px) {
+		.gin-card {
+			grid-template-columns: 5.5rem minmax(0, 1fr);
+		}
 	}
 </style>

@@ -331,7 +331,7 @@ export const ueberUns: Page = {
 		{
 			kind: 'teaser',
 			title: 'Familie & Freunde',
-			level: 1,
+			level: 2,
 			body: [
 				['Lydia & Bruno Brugger'],
 				[

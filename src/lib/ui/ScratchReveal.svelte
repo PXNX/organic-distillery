@@ -102,7 +102,26 @@
 		stroke-width: 1.5;
 	}
 
+	.scratch__hint {
+		max-width: 100%;
+		box-sizing: border-box;
+	}
+
+	.scratch__hint svg {
+		flex: none;
+	}
+
+	@media (max-width: 480px) {
+		.scratch__hint {
+			white-space: normal;
+			text-align: center;
+		}
+	}
+
 	.scratch__toggle {
+		display: inline-flex;
+		align-items: center;
+		min-height: 2.75rem;
 		margin-top: 0.85rem;
 		padding: 0;
 		background: none;

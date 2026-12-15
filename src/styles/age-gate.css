@@ -106,7 +106,6 @@
 	width: 4rem;
 	height: 4rem;
 	filter: drop-shadow(0 6px 18px rgb(201 168 106 / 35%));
-	animation: age-mark 4s ease-in-out infinite;
 }
 
 .age-gate__eyebrow {
@@ -257,16 +256,6 @@
 	}
 }
 
-@keyframes age-mark {
-	0%,
-	100% {
-		transform: translateY(0);
-	}
-	50% {
-		transform: translateY(-4px);
-	}
-}
-
 @media (max-width: 480px) {
 	.age-gate__card {
 		padding: 2.5rem 1.25rem 1.5rem;
@@ -281,7 +270,6 @@
 @media (prefers-reduced-motion: reduce) {
 	.age-gate__card,
 	.age-gate__card::after,
-	.age-gate__mark,
 	.age-gate__backdrop {
 		animation: none;
 	}

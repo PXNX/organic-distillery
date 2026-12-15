@@ -460,3 +460,116 @@ body:has(.shop-mock-banner) .install-hint {
 	display: inline-block;
 	animation: ornament-shimmer 5s ease-in-out infinite;
 }
+/* The standard download button: PDFs everywhere (recipes, price list, press). */
+.download-button {
+	display: inline-flex;
+	align-items: center;
+	gap: 1rem;
+	width: min(100%, 26rem);
+	padding: 0.85rem 0.85rem 0.85rem 1.1rem;
+	box-sizing: border-box;
+	background: var(--panel-bg);
+	border: 1px solid var(--mystic-gold);
+	color: var(--text);
+	text-align: left;
+	text-decoration: none !important;
+	letter-spacing: normal;
+	text-transform: none;
+	transition:
+		background-color 0.2s ease,
+		box-shadow 0.25s ease;
+}
+
+.download-button:hover,
+.download-button:focus-visible {
+	background: color-mix(in srgb, var(--mystic-gold) 10%, var(--panel-bg));
+	box-shadow: 0 10px 26px var(--shadow);
+}
+
+.download-button__icon {
+	flex: none;
+	width: 1.6rem;
+	color: var(--mystic-gold);
+}
+
+.download-button__icon svg,
+.download-button__arrow svg {
+	display: block;
+	width: 100%;
+	height: auto;
+}
+
+.download-button__text {
+	display: grid;
+	flex: 1;
+	gap: 0.2rem;
+	min-width: 0;
+}
+
+.download-button__title {
+	overflow: hidden;
+	font-family: 'Ductus W03 Medium', Georgia, serif;
+	font-size: 1.15rem;
+	line-height: 1.2;
+	text-overflow: ellipsis;
+}
+
+.download-button__meta {
+	color: var(--muted);
+	font-size: 0.68rem;
+	letter-spacing: 0.16em;
+	text-transform: uppercase;
+}
+
+.download-button__arrow {
+	display: grid;
+	flex: none;
+	place-items: center;
+	width: 2.5rem;
+	height: 2.5rem;
+	background: var(--mystic-gold);
+	color: var(--mystic-ink);
+}
+
+.download-button__arrow svg {
+	width: 1rem;
+}
+
+.download-button:hover .download-button__arrow svg {
+	animation: download-nudge 0.6s ease-in-out;
+}
+
+.download-button--compact {
+	width: auto;
+	gap: 0.7rem;
+	padding: 0.45rem 0.45rem 0.45rem 0.7rem;
+}
+
+.download-button--compact .download-button__icon {
+	width: 1.15rem;
+}
+
+.download-button--compact .download-button__title {
+	font-size: 0.95rem;
+}
+
+.download-button--compact .download-button__meta {
+	display: none;
+}
+
+.download-button--compact .download-button__arrow {
+	width: 1.9rem;
+	height: 1.9rem;
+}
+
+@keyframes download-nudge {
+	50% {
+		transform: translateY(3px);
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.download-button:hover .download-button__arrow svg {
+		animation: none;
+	}
+}
