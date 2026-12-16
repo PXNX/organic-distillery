@@ -111,6 +111,7 @@
 	"retailer_map_hide": "Karte schließen",
 	"retailer_map_loading": "Karte wird geladen …",
 	"retailer_map_error": "Die Karte konnte nicht geladen werden – die Liste bleibt verfügbar.",
+	"retailer_map_retry": "Erneut versuchen",
 	"retailer_map_title": "Händler auf der Karte",
 	"retailer_map_count": "{count} Standorte",
 	"shop_open": "Shop öffnen",

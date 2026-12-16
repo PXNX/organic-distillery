@@ -111,6 +111,7 @@
 	"retailer_map_hide": "Close map",
 	"retailer_map_loading": "Loading map …",
 	"retailer_map_error": "The map could not be loaded – the list is still available.",
+	"retailer_map_retry": "Try again",
 	"retailer_map_title": "Stockists on the map",
 	"retailer_map_count": "{count} locations",
 	"shop_open": "Open shop",

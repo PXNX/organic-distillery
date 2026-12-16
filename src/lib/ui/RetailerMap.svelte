@@ -18,6 +18,7 @@
 	let open = $state(false);
 	let loading = $state(false);
 	let failed = $state(false);
+	let attempt = $state(0);
 	let host = $state<HTMLDivElement | null>(null);
 	let map = $state<MapLibreMap | null>(null);
 
@@ -28,31 +29,55 @@
 		if (open) trackEvent('retailer_map_open', { count: points.length });
 	}
 
+	function retry() {
+		failed = false;
+		attempt += 1;
+	}
+
+	/** MapLibre renders through WebGL; without it the map cannot work at all. */
+	function hasWebGl(): boolean {
+		try {
+			const canvas = document.createElement('canvas');
+			return Boolean(canvas.getContext('webgl2') ?? canvas.getContext('webgl'));
+		} catch {
+			return false;
+		}
+	}
+
 	// MapLibre (and its stylesheet) is a large dependency, so it is only
 	// fetched after the visitor actually asks for the map.
 	$effect(() => {
+		void attempt; // Re-run when the visitor asks to retry.
 		if (!open || !host) return;
 		let cancelled = false;
 		loading = true;
 		failed = false;
 		let loaded = false;
 		let cleanupTimer = () => {};
+		let instance: MapLibreMap | null = null;
 
 		void (async () => {
 			try {
+				// Bail out before downloading MapLibre when WebGL is unavailable.
+				if (!hasWebGl()) {
+					failed = true;
+					loading = false;
+					return;
+				}
 				const [{ Map, NavigationControl, Popup }] = await Promise.all([
 					import('maplibre-gl'),
 					import('maplibre-gl/dist/maplibre-gl.css')
 				]);
 				if (cancelled || !host) return;
 
-				const instance = new Map({
+				const mapInstance = new Map({
 					container: host,
 					style: MAP_STYLE_URL,
 					center: [10.2, 47.8],
 					zoom: 7
 				});
-				instance.addControl(new NavigationControl({ showCompass: false }), 'top-right');
+				instance = mapInstance;
+				mapInstance.addControl(new NavigationControl({ showCompass: false }), 'top-right');
 
 				// If the style never arrives, replace the spinner with a message
 				// instead of leaving the panel loading forever.
@@ -65,14 +90,14 @@
 
 				// `style.load` arrives as soon as sources can be added; `load` waits
 				// for the first complete render, which can be stuck behind slow tiles.
-				instance.on('style.load', () => {
-					if (cancelled || instance.getSource(MAP_SOURCE_ID)) return;
+				mapInstance.on('style.load', () => {
+					if (cancelled || mapInstance.getSource(MAP_SOURCE_ID)) return;
 					clearTimeout(failTimer);
-					instance.addSource(MAP_SOURCE_ID, {
+					mapInstance.addSource(MAP_SOURCE_ID, {
 						type: 'geojson',
 						data: pointsGeoJson(points)
 					});
-					instance.addLayer({
+					mapInstance.addLayer({
 						id: MAP_LAYER_ID,
 						type: 'circle',
 						source: MAP_SOURCE_ID,
@@ -85,9 +110,9 @@
 					});
 
 					const bounds = fitBoundsFor(points);
-					if (bounds) instance.fitBounds(bounds, { padding: 48, maxZoom: 13 });
+					if (bounds) mapInstance.fitBounds(bounds, { padding: 48, maxZoom: 13 });
 
-					instance.on('click', MAP_LAYER_ID, (event) => {
+					mapInstance.on('click', MAP_LAYER_ID, (event) => {
 						const feature = event.features?.[0];
 						if (!feature || feature.geometry.type !== 'Point') return;
 						const props = feature.properties ?? {};
@@ -100,19 +125,19 @@
 						new Popup({ offset: 12 })
 							.setLngLat(feature.geometry.coordinates as [number, number])
 							.setDOMContent(content)
-							.addTo(instance);
+							.addTo(mapInstance);
 					});
-					instance.on('mouseenter', MAP_LAYER_ID, () => {
-						instance.getCanvas().style.cursor = 'pointer';
+					mapInstance.on('mouseenter', MAP_LAYER_ID, () => {
+						mapInstance.getCanvas().style.cursor = 'pointer';
 					});
-					instance.on('mouseleave', MAP_LAYER_ID, () => {
-						instance.getCanvas().style.cursor = '';
+					mapInstance.on('mouseleave', MAP_LAYER_ID, () => {
+						mapInstance.getCanvas().style.cursor = '';
 					});
 
 					loaded = true;
 					failed = false;
 					loading = false;
-					map = instance;
+					map = mapInstance;
 				});
 			} catch {
 				if (cancelled) return;
@@ -124,7 +149,10 @@
 		return () => {
 			cancelled = true;
 			cleanupTimer();
-			map?.remove();
+			// Remove the instance even when the style never arrived, so a retry
+			// can reuse the same container.
+			instance?.remove();
+			instance = null;
 			map = null;
 			loading = false;
 		};
@@ -176,9 +204,12 @@
 				</div>
 			{/if}
 			{#if failed}
-				<p class="alert alert-error absolute inset-x-4 bottom-4 z-10 m-0">
-					{m.retailer_map_error()}
-				</p>
+				<div class="alert alert-error absolute inset-x-4 bottom-4 z-10 m-0">
+					<span>{m.retailer_map_error()}</span>
+					<button type="button" class="btn btn-sm" onclick={retry}>
+						{m.retailer_map_retry()}
+					</button>
+				</div>
 			{/if}
 		</div>
 		<p class="mt-2 mb-0 text-xs opacity-70">

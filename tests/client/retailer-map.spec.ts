@@ -1,5 +1,18 @@
-import { describe, expect, it, vi } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { fireEvent, render } from '@testing-library/svelte';
+
+// jsdom has no WebGL; pretend the browser supports it unless a test says otherwise.
+const originalGetContext = HTMLCanvasElement.prototype.getContext;
+
+beforeEach(() => {
+	HTMLCanvasElement.prototype.getContext = vi.fn((type: string) =>
+		String(type).startsWith('webgl') ? {} : null
+	) as unknown as typeof HTMLCanvasElement.prototype.getContext;
+});
+
+afterEach(() => {
+	HTMLCanvasElement.prototype.getContext = originalGetContext;
+});
 
 const { instances } = vi.hoisted(() => ({ instances: [] as Record<string, unknown>[] }));
 
@@ -88,6 +101,18 @@ describe('RetailerMap', () => {
 		expect(host?.getAttribute('data-map-ready')).toBe('true');
 		expect(host?.getAttribute('data-map-points')).toBe(String(retailers.length));
 		expect(container.querySelector('.alert-error')).toBeNull();
+	});
+
+	it('reports an error without loading MapLibre when WebGL is unavailable', async () => {
+		instances.length = 0;
+		HTMLCanvasElement.prototype.getContext = vi.fn(
+			() => null
+		) as unknown as typeof HTMLCanvasElement.prototype.getContext;
+		const { container, getByRole } = render(RetailerMap, { retailers });
+		await fireEvent.click(getByRole('button'));
+		await vi.waitFor(() => expect(container.querySelector('.alert-error')).not.toBeNull());
+		expect(instances).toHaveLength(0);
+		expect(container.querySelector('.alert-error button')).not.toBeNull();
 	});
 
 	it('removes the map when it is closed again', async () => {
