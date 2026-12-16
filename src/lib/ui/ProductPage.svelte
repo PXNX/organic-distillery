@@ -40,6 +40,7 @@
 
 <article
 	class={`product product--${page.kind}`}
+	data-variant={page.kind === 'gin' ? page.name.toLowerCase() : undefined}
 	style={`--family: ${page.family?.color ?? 'var(--mystic-gold)'}`}
 >
 	<nav class="product__crumbs" aria-label="Brotkrumen">

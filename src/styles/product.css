@@ -228,6 +228,23 @@
 	background: radial-gradient(circle, rgb(201 168 106 / 30%), transparent 65%);
 }
 
+/* Ginn's bottle label is a rectangle, so his halo is one too - Ginnie keeps the circle. */
+.product[data-variant='ginn'] .stage__glow {
+	top: 17%;
+	left: 50%;
+	width: 34%;
+	height: 66%;
+	aspect-ratio: auto;
+	border-radius: 0;
+	translate: -50% 0;
+	background: rgb(255 236 186 / 32%);
+	filter: blur(24px);
+}
+
+[data-theme='dark'] .product[data-variant='ginn'] .stage__glow {
+	background: rgb(201 168 106 / 20%);
+}
+
 .stage__bottle {
 	position: absolute;
 	top: 12%;
