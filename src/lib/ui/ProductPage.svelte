@@ -106,9 +106,6 @@
 				</svg>
 			{/if}
 
-			{#if page.drawing}
-				<div class="stage__rays" aria-hidden="true"></div>
-			{/if}
 			<div class="stage__glow" aria-hidden="true"></div>
 			<img
 				class="stage__bottle"

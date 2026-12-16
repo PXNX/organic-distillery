@@ -93,7 +93,8 @@ describe('pages and components', () => {
 		expect(body).toContain('stage__shimmer');
 		expect(body).toContain("--drawing: url('/media/2017/10/Citrus_Nobilis_Mandarine.webp')");
 		expect(body).not.toContain('-outline.webp');
-		expect(body).toContain('stage__rays');
+		expect(body).not.toContain('stage__rays');
+		expect(body).toContain('stage__glints');
 		expect(body).toContain('Citrus Nobilis');
 		expect(body).toContain('Passt zu');
 		expect(body).toContain('In den Warenkorb');

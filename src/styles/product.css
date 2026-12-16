@@ -121,6 +121,27 @@
 	filter: invert(1) sepia(0.45) saturate(0.8) brightness(0.9);
 }
 
+/* A gilded gradient over the pencil strokes, so the drawing reads as an
+   engraved gold plate instead of one flat colour. */
+.stage__drawing::after {
+	content: '';
+	position: absolute;
+	inset: 0;
+	pointer-events: none;
+	background: linear-gradient(
+		160deg,
+		#7a5a2a 0%,
+		#c9a86a 30%,
+		#ffe9b8 50%,
+		#c9a86a 70%,
+		#8a6a36 100%
+	);
+	opacity: 0.5;
+	mix-blend-mode: color;
+	-webkit-mask: var(--drawing) center / contain no-repeat;
+	mask: var(--drawing) center / contain no-repeat;
+}
+
 /* The shimmer layers use the drawing itself as their mask: light on the pencil strokes only. */
 .stage__shimmer,
 .stage__glints {
@@ -144,7 +165,8 @@
 		transparent 62% 100%
 	);
 	background-size: 100% 300%;
-	animation: stage-sheen 7s cubic-bezier(0.45, 0, 0.35, 1) 0.8s infinite both;
+	/* One short sweep when the page opens, then the drawing stays still. */
+	animation: stage-sheen 2.2s cubic-bezier(0.45, 0, 0.35, 1) 0.5s 1 both;
 }
 
 [data-theme='dark'] .stage__shimmer {
@@ -169,31 +191,7 @@
 		radial-gradient(circle at 44% 58%, #fff4cf 0 1%, transparent 2.8%),
 		radial-gradient(circle at 78% 66%, #fff4cf 0 0.8%, transparent 2.2%),
 		radial-gradient(circle at 32% 80%, #fff4cf 0 0.9%, transparent 2.4%);
-	animation: stage-glints 7s ease-in-out 0.8s infinite both;
-}
-
-/* Soft rays of light fanning out behind the bottle. */
-.stage__rays {
-	position: absolute;
-	inset: -30%;
-	z-index: 1;
-	pointer-events: none;
-	background: repeating-conic-gradient(
-		from 0deg at 50% 50%,
-		rgb(214 172 96 / 16%) 0deg 4deg,
-		transparent 4deg 15deg
-	);
-	-webkit-mask-image: radial-gradient(circle at 50% 50%, #000 0 12%, transparent 46%);
-	mask-image: radial-gradient(circle at 50% 50%, #000 0 12%, transparent 46%);
-	animation: rays-turn 90s linear infinite;
-}
-
-[data-theme='dark'] .stage__rays {
-	background: repeating-conic-gradient(
-		from 0deg at 50% 50%,
-		rgb(232 200 130 / 14%) 0deg 4deg,
-		transparent 4deg 15deg
-	);
+	animation: stage-glints 2.2s ease-in-out 0.5s 1 both;
 }
 
 .product--essence .stage__bottle {
@@ -581,12 +579,6 @@
 	}
 }
 
-@keyframes rays-turn {
-	to {
-		rotate: 360deg;
-	}
-}
-
 @keyframes bottle-float {
 	0%,
 	100% {
@@ -647,7 +639,6 @@
 	.stage__glow,
 	.stage__shadow,
 	.stage__ornament,
-	.stage__rays,
 	.stage__drawing {
 		animation: none;
 	}
