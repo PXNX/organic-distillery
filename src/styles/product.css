@@ -507,12 +507,15 @@
 }
 
 .product__siblings li {
+	display: flex;
 	flex: 0 0 8.5rem;
 	scroll-snap-align: start;
 }
 
 .product__siblings a {
 	display: grid;
+	flex: 1;
+	align-content: start;
 	justify-items: center;
 	gap: 0.6rem;
 	padding: 1rem 0.5rem 0.9rem;
