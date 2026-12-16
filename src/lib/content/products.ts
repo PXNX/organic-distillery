@@ -65,7 +65,7 @@ export const essences: Essence[] = [
 	},
 	{
 		slug: 'zitronen-verbena-geist',
-		name: 'Zitr. Verbena',
+		name: 'Zitronen Verbena',
 		short: 'Zitronen Verbena',
 		family: 'ZITRUS',
 		latin: 'Aloysia Citriodora',
@@ -376,7 +376,7 @@ export const essences: Essence[] = [
 	},
 	{
 		slug: 'argentinische-minze-geist',
-		name: 'Arg. Minze',
+		name: 'Argentinische Minze',
 		short: 'Argentinische Minze',
 		family: 'GRÜN',
 		latin: 'Lippiapoly Stacha',
