@@ -21,20 +21,20 @@ beforeEach(() => {
 });
 
 describe('AddToBasket', () => {
-	it('renders the size select only for multi-variant products', () => {
+	it('renders the size buttons only for multi-variant products', () => {
 		const { container } = render(AddToBasket, { product });
 		expect(
-			[...container.querySelectorAll<HTMLOptionElement>('select option')].map(
-				(option) => option.value
+			[...container.querySelectorAll('.add-to-basket__size')].map((button) =>
+				button.textContent?.trim()
 			)
-		).toEqual(['500ml', '200ml']);
+		).toEqual(['500 ml', '200 ml']);
 	});
 
-	it('does not render a select for a single-variant product', () => {
+	it('does not render size buttons for a single-variant product', () => {
 		const { container } = render(AddToBasket, {
 			product: { ...product, variants: [product.variants[0]!] }
 		});
-		expect(container.querySelector('select')).toBeNull();
+		expect(container.querySelector('.add-to-basket__size')).toBeNull();
 	});
 
 	it('adds the selected quantity of the default variant', async () => {
@@ -51,13 +51,14 @@ describe('AddToBasket', () => {
 		expect(button?.classList.contains('is-added')).toBe(true);
 	});
 
-	it('adds the variant chosen in the size select', async () => {
+	it('adds the variant chosen with the size buttons', async () => {
 		const { container } = render(AddToBasket, { product });
-		const select = container.querySelector('select')!;
-		expect(select.value).toBe('500ml');
-		await fireEvent.change(select, { target: { value: '200ml' } });
+		const buttons = [...container.querySelectorAll<HTMLButtonElement>('.add-to-basket__size')];
+		expect(buttons.map((button) => button.getAttribute('aria-pressed'))).toEqual(['true', 'false']);
+		await fireEvent.click(buttons[1]!);
 		await tick();
-		expect(select.value).toBe('200ml');
+		expect(buttons.map((button) => button.getAttribute('aria-pressed'))).toEqual(['false', 'true']);
+		expect(buttons[1]!.classList.contains('is-active')).toBe(true);
 		await fireEvent.click(container.querySelector<HTMLButtonElement>('.add-to-basket__button')!);
 		expect(basket.items[0]).toMatchObject({ variantId: '200ml', price: 55 });
 	});

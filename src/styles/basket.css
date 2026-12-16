@@ -29,14 +29,15 @@
 	color: var(--muted);
 }
 
-.add-to-basket select,
 .add-to-basket input {
+	width: 4.5rem;
 	height: 2.75rem;
 	padding: 0 0.7rem;
 	box-sizing: border-box;
 	font: inherit;
 	font-size: 0.95rem;
 	color: var(--text);
+	text-align: center;
 	background: var(--page-bg);
 	border: 1px solid var(--hairline);
 	border-radius: 0;
@@ -45,16 +46,65 @@
 		box-shadow 0.2s ease;
 }
 
-.add-to-basket select:focus,
 .add-to-basket input:focus {
 	outline: none;
 	border-color: var(--mystic-gold);
 	box-shadow: 0 0 0 3px color-mix(in srgb, var(--mystic-gold) 20%, transparent);
 }
 
-.add-to-basket input {
-	width: 4.5rem;
-	text-align: center;
+.add-to-basket__sizes {
+	display: grid;
+	gap: 0.35rem;
+}
+
+.add-to-basket__label {
+	font-size: 0.7rem;
+	text-transform: uppercase;
+	letter-spacing: 0.14em;
+	color: var(--muted);
+}
+
+.add-to-basket__size-group {
+	display: flex;
+}
+
+.add-to-basket__size {
+	height: 2.75rem;
+	padding: 0 1rem;
+	font: inherit;
+	font-size: 0.9rem;
+	color: var(--text);
+	background: var(--page-bg);
+	border: 1px solid var(--hairline);
+	border-radius: 0;
+	cursor: pointer;
+	transition:
+		border-color 0.2s ease,
+		background-color 0.2s ease,
+		box-shadow 0.2s ease;
+}
+
+.add-to-basket__size + .add-to-basket__size {
+	margin-left: -1px;
+}
+
+.add-to-basket__size:hover {
+	border-color: var(--mystic-gold);
+}
+
+.add-to-basket__size:focus-visible {
+	outline: none;
+	border-color: var(--mystic-gold);
+	box-shadow: 0 0 0 3px color-mix(in srgb, var(--mystic-gold) 20%, transparent);
+}
+
+/* The chosen amount: gold border and a soft gilded fill. */
+.add-to-basket__size.is-active {
+	position: relative;
+	z-index: 1;
+	border-color: var(--mystic-gold);
+	background: color-mix(in srgb, var(--mystic-gold) 16%, var(--page-bg));
+	box-shadow: inset 0 0 0 1px var(--mystic-gold);
 }
 
 body .add-to-basket__button {

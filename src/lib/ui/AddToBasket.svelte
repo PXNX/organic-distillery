@@ -6,13 +6,12 @@
 
 	let { product }: { product: Product } = $props();
 
-	let selected = $state('');
-	let variantId = $derived(selected || product.variants[0]?.id || '');
+	let variantId = $state(product.variants[0]?.id ?? '');
 	let quantity = $state(1);
 	let added = $state(false);
 	let timer: ReturnType<typeof setTimeout> | undefined;
 
-	let variant = $derived(product.variants.find((entry) => entry.id === variantId));
+	const variant = $derived(product.variants.find((entry) => entry.id === variantId));
 
 	function add() {
 		quantity = Math.min(99, Math.max(1, Math.round(Number(quantity) || 1)));
@@ -27,28 +26,26 @@
 <section class="add-to-basket" aria-label={`${product.name} bestellen`}>
 	<div class="add-to-basket__controls">
 		{#if product.variants.length > 1}
-			<label>
-				<span>{m.shop_size()}</span>
-				<select
-					class="select-bordered select select-sm min-w-28"
-					value={variantId}
-					onchange={(event) => (selected = event.currentTarget.value)}
-				>
+			<div class="add-to-basket__sizes">
+				<span class="add-to-basket__label" id="size-label">{m.shop_size()}</span>
+				<div class="add-to-basket__size-group" role="group" aria-labelledby="size-label">
 					{#each product.variants as option (option.id)}
-						<option value={option.id}>{option.label}</option>
+						<button
+							type="button"
+							class="add-to-basket__size"
+							class:is-active={variantId === option.id}
+							aria-pressed={variantId === option.id}
+							onclick={() => (variantId = option.id)}
+						>
+							{option.label}
+						</button>
 					{/each}
-				</select>
-			</label>
+				</div>
+			</div>
 		{/if}
 		<label>
 			<span>{m.shop_quantity()}</span>
-			<input
-				class="input-bordered input input-sm w-20"
-				type="number"
-				min="1"
-				max="99"
-				bind:value={quantity}
-			/>
+			<input type="number" min="1" max="99" inputmode="numeric" bind:value={quantity} />
 		</label>
 	</div>
 
