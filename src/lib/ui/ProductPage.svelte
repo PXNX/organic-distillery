@@ -2,7 +2,6 @@
 	import '../../styles/product.css';
 	import { onMount, type Snippet } from 'svelte';
 	import AddToBasket from './AddToBasket.svelte';
-	import ScratchReveal from './ScratchReveal.svelte';
 	import * as m from '#lib/paraglide/messages.js';
 	import { getLocale } from '#lib/paraglide/runtime.js';
 	import { englishFamilyName, productTranslations } from '#lib/content/en.js';
@@ -180,17 +179,15 @@
 
 	{#if page.aroma || page.pairings.length > 0}
 		<section class="product__details">
-			{#if page.aroma}
-				<div class="detail-card">
+			<div class="detail-card">
+				{#if page.aroma}
 					<h2>{m.product_aroma()}</h2>
-					<ScratchReveal text={translation?.aroma ?? page.aroma ?? ''} label={path} />
-				</div>
-			{/if}
+					<p>{translation?.aroma ?? page.aroma}</p>
+				{/if}
 
-			{#if page.pairings.length > 0}
-				<div class="detail-card detail-card--pairings">
-					<h2>{m.product_pairings()}</h2>
-					<ul>
+				{#if page.pairings.length > 0}
+					<h2 class="detail-card__pairings-title">{m.product_pairings()}</h2>
+					<ul class="detail-card__pairings">
 						{#each page.pairings as pairing (pairing.group)}
 							<li>
 								<span class="pairing__group">{pairing.group}</span>
@@ -202,8 +199,8 @@
 							</li>
 						{/each}
 					</ul>
-				</div>
-			{/if}
+				{/if}
+			</div>
 		</section>
 	{/if}
 

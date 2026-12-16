@@ -452,7 +452,13 @@
 	color: var(--text);
 }
 
-.detail-card--pairings ul {
+.detail-card__pairings-title {
+	margin-top: 1.75rem !important;
+	padding-top: 1.5rem;
+	border-top: 1px solid var(--hairline);
+}
+
+.detail-card__pairings {
 	display: grid;
 	gap: 0.9rem;
 	margin: 0;
