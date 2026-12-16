@@ -372,12 +372,20 @@
 }
 
 .essence-tile__text strong {
+	display: -webkit-box;
+	-webkit-box-orient: vertical;
+	-webkit-line-clamp: 2;
+	overflow: hidden;
 	font-family: 'Ductus W03 Medium', Georgia, serif;
 	font-weight: 400;
 	font-size: 1.2rem;
 }
 
 .essence-tile__text small {
+	display: -webkit-box;
+	-webkit-box-orient: vertical;
+	-webkit-line-clamp: 4;
+	overflow: hidden;
 	font-size: 0.8rem;
 	line-height: 1.45;
 	color: var(--muted);
@@ -431,5 +439,17 @@
 
 	.essence-family ul {
 		grid-template-columns: minmax(0, 1fr);
+	}
+}
+
+/* On very narrow screens every tile gets the same text space, so wrapping
+   names and pairing lists never make one entry taller than another. */
+@media (max-width: 420px) {
+	.essence-tile__text strong {
+		min-height: 3.2em; /* two lines */
+	}
+
+	.essence-tile__text small {
+		min-height: 5.8em; /* four lines */
 	}
 }
