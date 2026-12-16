@@ -4,7 +4,7 @@ import type { Essence, Gin } from './types.js';
 export const essences: Essence[] = [
 	{
 		slug: 'mandarine-geist',
-		name: 'Mandarine Geist',
+		name: 'Mandarine',
 		short: 'Mandarine',
 		family: 'ZITRUS',
 		latin: 'Citrus Nobilis',
@@ -65,7 +65,7 @@ export const essences: Essence[] = [
 	},
 	{
 		slug: 'zitronen-verbena-geist',
-		name: 'Zitr. Verbena Geist',
+		name: 'Zitr. Verbena',
 		short: 'Zitronen Verbena',
 		family: 'ZITRUS',
 		latin: 'Aloysia Citriodora',
@@ -128,7 +128,7 @@ export const essences: Essence[] = [
 	},
 	{
 		slug: 'brombeer-geist',
-		name: 'Brombeer Geist',
+		name: 'Brombeer',
 		short: 'Brombeere',
 		family: 'FRUCHTIG',
 		latin: 'Rubus Fruticosus',
@@ -184,7 +184,7 @@ export const essences: Essence[] = [
 	},
 	{
 		slug: 'vogelbeere-geist',
-		name: 'Vogelbeere Geist',
+		name: 'Vogelbeere',
 		short: 'Vogelbeere',
 		family: 'FRUCHTIG',
 		latin: 'Sorbus Aucuparia',
@@ -254,7 +254,7 @@ export const essences: Essence[] = [
 	},
 	{
 		slug: 'rosen-monarde-geist',
-		name: 'Rosen Monarde Geist',
+		name: 'Rosen Monarde',
 		short: 'Rosenmonarde',
 		family: 'FLORAL',
 		latin: 'Monarda Fistulosa',
@@ -317,7 +317,7 @@ export const essences: Essence[] = [
 	},
 	{
 		slug: 'koriander-geist',
-		name: 'Koriander Geist',
+		name: 'Koriander',
 		short: 'Koriander',
 		family: 'FLORAL',
 		latin: 'Coriandrum Sativum',
@@ -376,7 +376,7 @@ export const essences: Essence[] = [
 	},
 	{
 		slug: 'argentinische-minze-geist',
-		name: 'Arg. Minze Geist',
+		name: 'Arg. Minze',
 		short: 'Argentinische Minze',
 		family: 'GRÜN',
 		latin: 'Lippiapoly Stacha',
@@ -443,7 +443,7 @@ export const essences: Essence[] = [
 	},
 	{
 		slug: 'eucalyptus-geist',
-		name: 'Eucalyptus Geist',
+		name: 'Eucalyptus',
 		short: 'Eucalyptus',
 		family: 'GRÜN',
 		latin: 'Eucalyptus Globulus',
@@ -499,7 +499,7 @@ export const essences: Essence[] = [
 	},
 	{
 		slug: 'cistrose-geist',
-		name: 'Cistrose Geist',
+		name: 'Cistrose',
 		short: 'Cistrose',
 		family: 'HERBAL',
 		latin: 'Cistus Ladanifer',
@@ -573,7 +573,7 @@ export const essences: Essence[] = [
 	},
 	{
 		slug: 'silber-wermut-geist',
-		name: 'Silber Wermut Geist',
+		name: 'Silber Wermut',
 		short: 'Silber Wermut',
 		family: 'HERBAL',
 		latin: 'Artemisia Ludoviciana',

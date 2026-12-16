@@ -39,7 +39,7 @@ describe('basket math', () => {
 	it('builds a prefilled order email', () => {
 		const url = new URL(buildOrderMailto(items));
 		expect(url.searchParams.get('subject')).toContain('Bestellung');
-		expect(url.searchParams.get('body')).toContain('Eucalyptus Geist');
+		expect(url.searchParams.get('body')).toContain('Eucalyptus');
 		expect(url.searchParams.get('body')).toContain('67,50 €');
 	});
 });
